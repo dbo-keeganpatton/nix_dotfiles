@@ -78,7 +78,8 @@ in
     google-chrome
     unstable.yt-dlp               # YT download tool
     zen-browser                   # Minimal Web Browser
-    chawan                        # TUI Kity web browser
+    kittybrowser
+
 
     #->> Corne keyboard tooling
     vial

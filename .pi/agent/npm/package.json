@@ -2,7 +2,7 @@
   "name": "pi-extensions",
   "private": true,
   "dependencies": {
-    "@gotgenes/pi-subagents": "^26.0.0",
-    "pi-claude-bridge": "^0.13.0"
+    "@gotgenes/pi-subagents": "^26.0.2",
+    "pi-claude-bridge": "^0.13.1"
   }
 }
