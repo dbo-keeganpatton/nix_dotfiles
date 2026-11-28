@@ -4,7 +4,7 @@
   inputs = {
     nixpkgs.url           = "github:nixos/nixpkgs/nixos-25.11";
     nixpkgs-unstable.url  = "github:nixos/nixpkgs/nixos-unstable";
-    herdr.url             = "github:herdrdev/herdr/v0.8.2";
+    herdr.url             = "github:herdrdev/herdr/v0.9.5";
     zen-browser-flake.url = "github:youwen5/zen-browser-flake";
     rex.url               = "https://pkgs.superlogical.com/rex/nix/preview.tar.gz";
   };
