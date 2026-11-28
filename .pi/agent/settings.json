@@ -9,6 +9,6 @@
     "npm:@gotgenes/pi-subagents"
   ],
   "extensionChangelogVersions": {
-    "{\"source\":\"npm:@gotgenes/pi-subagents\",\"scope\":\"user\"}": "25.1.0"
+    "{\"source\":\"npm:@gotgenes/pi-subagents\",\"scope\":\"user\"}": "26.0.0"
   }
 }
