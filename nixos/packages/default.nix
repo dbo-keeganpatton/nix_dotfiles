@@ -54,11 +54,39 @@ let
       (builtins.readFile ./mpv-play.py);
   };
 
+  # KittyBrowser (`kb`) — real web browser in a terminal pane. Drives headless
+  # Chrome and draws pages with the kitty graphics protocol. Not in nixpkgs, so
+  # built from source here. Wrapped so it always finds google-chrome.
+  # Upstream: https://github.com/graiz/kittybrowser
+  kittybrowser = pkgs.rustPlatform.buildRustPackage rec {
+    pname = "kittybrowser";
+    version = "0.3.0";
+
+    src = pkgs.fetchFromGitHub {
+      owner = "graiz";
+      repo  = "kittybrowser";
+      rev   = "v${version}";
+      hash  = "sha256-qVPKnY9yLm3Tg9IaL7JIC1OiRBvCxDLvd4XHfy8h5EU=";
+    };
+
+    cargoHash = "sha256-2sl7/vl27/L645pv1GiMPE6ocGuXZbpLp7CLaO25Gps=";
+
+    doCheck = false;   # tests expect a live Chrome + kitty terminal
+
+    nativeBuildInputs = [ pkgs.makeWrapper ];
+
+    postInstall = ''
+      wrapProgram $out/bin/kb \
+        --set-default KB_CHROME ${pkgs.google-chrome}/bin/google-chrome-stable
+    '';
+  };
+
 in
 {
   environment.systemPackages = [
     keybind-helper
     dynamicWallpaperScript
     mpv-play
+    kittybrowser
   ];
 }

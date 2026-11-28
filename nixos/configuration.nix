@@ -78,7 +78,7 @@ in
     google-chrome
     unstable.yt-dlp               # YT download tool
     zen-browser                   # Minimal Web Browser
-    kittybrowser
+    # kittybrowser (kb) is built in packages/default.nix
 
 
     #->> Corne keyboard tooling
