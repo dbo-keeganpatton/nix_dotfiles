@@ -51,11 +51,11 @@ MPV = _tool("@mpv@", "mpv")
 YTDLP = _tool("@ytdlp@", "yt-dlp")
 
 # ── Look ────────────────────────────────────────────────────────────────────
-FILL = (181, 160, 240)        # lavender bar body
-BORDER = (255, 214, 0)        # yellow bar outline
+FILL = (133, 204, 247)        # sky-blue bars (fluid-planets waves)
+ACCENT = (218, 40, 214)       # magenta status icon (fluid-planets rim)
 BAR_CELLS = 6                 # target bar period (bar + gap), in terminal cells
 MIN_BARS, MAX_BARS = 10, 48
-GAP_FRACTION = 0.28           # share of each bar period left transparent
+GAP_FRACTION = 0.40           # share of each bar period left transparent
 
 # ── Audio analysis ─────────────────────────────────────────────────────────
 RATE = 48000
@@ -296,10 +296,9 @@ class Layout:
         self.n = max(MIN_BARS, min(MAX_BARS, n))
         period = self.w / self.n
         gap = max(2, round(period * GAP_FRACTION))
-        self.border = max(2, round(period * 0.06))
         self.bars = [(round(i * period + gap / 2), round((i + 1) * period - gap / 2))
                      for i in range(self.n)]
-        self.min_h = 2 * self.border + 2
+        self.min_h = 3
         self.buf = np.zeros((self.h, self.w, 4), np.uint8)
 
     def heights(self, levels, active):
@@ -309,15 +308,13 @@ class Layout:
 
     def render(self, heights):
         # Gaps are never written, so only each bar's column needs clearing.
-        buf, h, b = self.buf, self.h, self.border
+        buf, h = self.buf, self.h
         for (x0, x1), bh in zip(self.bars, heights):
             top = h - bh
             buf[:top, x0:x1] = 0
             if bh <= 0:
                 continue
-            buf[top:h, x0:x1] = (*BORDER, 255)
-            if bh > 2 * b and x1 - x0 > 2 * b:
-                buf[top + b:h - b, x0 + b:x1 - b] = (*FILL, 255)
+            buf[top:h, x0:x1] = (*FILL, 255)
         return buf
 
 
@@ -398,8 +395,8 @@ def fmt_time(t):
 
 
 def status_line(cols, title, ipc, duration, loading):
-    lav = "\033[38;2;%d;%d;%dm" % FILL
-    yel = "\033[38;2;%d;%d;%dm" % BORDER
+    fill = "\033[38;2;%d;%d;%dm" % FILL
+    edge = "\033[38;2;%d;%d;%dm" % ACCENT
     dim, rst = "\033[2m", "\033[0m"
     icon = "…" if loading else ("⏸" if ipc.paused else "▶")
     vol = "muted" if ipc.muted else f"vol {int(round(ipc.volume))}%"
@@ -410,7 +407,7 @@ def status_line(cols, title, ipc, duration, loading):
     right_w = cell_width(info) + cell_width(hints)
     left = clip(title, max(0, cols - right_w - 4))
     pad = max(1, cols - 3 - cell_width(left) - right_w)
-    return f" {yel}{icon}{rst} {lav}{left}{rst}{' ' * pad}{info}{dim}{hints}{rst}"
+    return f" {edge}{icon}{rst} {fill}{left}{rst}{' ' * pad}{info}{dim}{hints}{rst}"
 
 
 def parse_keys(data):

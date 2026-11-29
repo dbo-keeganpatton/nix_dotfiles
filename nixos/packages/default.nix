@@ -36,7 +36,7 @@ let
     ${pkgs.waypaper}/bin/waypaper --backend mpvpaper --wallpaper "$CURRENT_WALLPAPER"
   '';
 
-  # Audio-only player with a lavender/yellow bar equalizer drawn inline in
+  # Audio-only player with a sky-blue bar equalizer drawn inline in
   # Kitty (or any terminal with the Kitty graphics protocol). The stream is
   # fetched once by ffmpeg; mpv plays it and reports its position so the bars
   # stay in sync. See mpv-play.py for details.
