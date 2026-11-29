@@ -3,7 +3,10 @@
 
 Pipeline (the stream is fetched exactly once):
 
-    yt-dlp  -> resolves the page URL to a direct audio URL (skipped for local files)
+    yt-dlp  -> resolves the page URL, then downloads the audio to stdout (skipped
+               for local files). yt-dlp does the download, not ffmpeg, because
+               sites such as YouTube answer 403 unless the file is fetched in
+               ranged chunks, and only yt-dlp knows how.
     ffmpeg  -> decodes it to raw PCM on stdout
     python  -> copies the PCM into mpv's stdin, keeping a mono copy in a ring buffer
     mpv     -> plays the audio and reports its playback position over its IPC socket
@@ -76,8 +79,15 @@ class Fatal(Exception):
 
 
 # ── Source resolution ──────────────────────────────────────────────────────
+YTDLP_FORMAT = "bestaudio/best"
+
+
 def resolve(arg):
-    """Return (input, title, duration, headers) for ffmpeg."""
+    """Return (source, title, duration, info).
+
+    For a local file, source is its path and info is None. For a URL, info is
+    yt-dlp's resolved info dict, from which the audio is downloaded later.
+    """
     if os.path.exists(arg):
         duration = None
         try:
@@ -88,12 +98,12 @@ def resolve(arg):
             duration = float(out)
         except (ValueError, subprocess.SubprocessError, OSError):
             pass
-        return arg, os.path.basename(arg), duration, {}
+        return arg, os.path.basename(arg), duration, None
 
     sys.stderr.write("mpv-play: resolving…\r")
     sys.stderr.flush()
     proc = subprocess.run(
-        [YTDLP, "--no-warnings", "--no-playlist", "-f", "bestaudio/best", "-J", arg],
+        [YTDLP, "--no-warnings", "--no-playlist", "-f", YTDLP_FORMAT, "-J", arg],
         capture_output=True, text=True)
     sys.stderr.write("\r\033[2K")
     sys.stderr.flush()
@@ -101,15 +111,12 @@ def resolve(arg):
         msg = proc.stderr.strip().splitlines()
         raise Fatal("could not resolve URL" + (f": {msg[-1]}" if msg else ""))
     info = json.loads(proc.stdout)
-    fmt = info
-    if "url" not in info:
-        fmts = info.get("requested_formats") or []
-        audio = [f for f in fmts if f.get("acodec") not in (None, "none")]
-        if not audio:
-            raise Fatal("yt-dlp returned no audio stream")
-        fmt = audio[0]
-    return (fmt["url"], info.get("title") or arg, info.get("duration"),
-            fmt.get("http_headers") or info.get("http_headers") or {})
+    if info.get("_type") == "playlist":  # e.g. a ytsearch: query
+        entries = info.get("entries") or []
+        if not entries:
+            raise Fatal("no results")
+        info = entries[0]
+    return arg, info.get("title") or arg, info.get("duration"), info
 
 
 # ── Shared sample buffer ───────────────────────────────────────────────────
@@ -430,11 +437,13 @@ def run(arg):
     if not (os.isatty(fd_in) and os.isatty(fd_out)):
         raise Fatal("must be run in a terminal")
 
-    src, title, duration, headers = resolve(arg)
+    src, title, duration, info = resolve(arg)
 
     saved_tty = termios.tcgetattr(fd_in)
     procs, sock_dir = [], tempfile.mkdtemp(prefix="mpv-play-")
     ff_err = tempfile.TemporaryFile()
+    dl_err = tempfile.TemporaryFile()
+    dl = None
     entered = False
     try:
         tty.setcbreak(fd_in)
@@ -442,17 +451,27 @@ def run(arg):
             raise Fatal("this terminal does not support the Kitty graphics protocol "
                         "(use kitty, ghostty or wezterm)")
 
-        ff_cmd = [FFMPEG, "-hide_banner", "-loglevel", "error", "-nostdin"]
-        if re.match(r"https?://", src):
-            ff_cmd += ["-reconnect", "1", "-reconnect_streamed", "1",
-                       "-reconnect_delay_max", "5"]
-            if headers:
-                ff_cmd += ["-headers", "".join(f"{k}: {v}\r\n" for k, v in headers.items())]
-        ff_cmd += ["-i", src, "-vn", "-ac", str(CHANNELS), "-ar", str(RATE),
-                   "-f", "s16le", "-"]
-        ff = subprocess.Popen(ff_cmd, stdin=subprocess.DEVNULL,
-                              stdout=subprocess.PIPE, stderr=ff_err)
+        ff_in = subprocess.DEVNULL
+        if info is not None:
+            # Reuse the already-extracted info, so the page isn't resolved twice.
+            info_path = os.path.join(sock_dir, "info.json")
+            with open(info_path, "w") as f:
+                json.dump(info, f)
+            dl = subprocess.Popen(
+                [YTDLP, "--quiet", "--no-warnings", "--no-progress", "--no-part",
+                 "--load-info-json", info_path, "-f", YTDLP_FORMAT, "-o", "-"],
+                stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=dl_err)
+            procs.append(dl)
+            ff_in, src = dl.stdout, "pipe:0"
+
+        ff = subprocess.Popen(
+            [FFMPEG, "-hide_banner", "-loglevel", "error", "-nostdin",
+             "-i", src, "-vn", "-ac", str(CHANNELS), "-ar", str(RATE),
+             "-f", "s16le", "-"],
+            stdin=ff_in, stdout=subprocess.PIPE, stderr=ff_err)
         procs.append(ff)
+        if dl is not None:
+            dl.stdout.close()  # ffmpeg holds it now; lets yt-dlp see SIGPIPE
 
         sock = os.path.join(sock_dir, "ipc")
         mpv = subprocess.Popen(
@@ -527,6 +546,10 @@ def run(arg):
                 sweep_frames(max_age=2.0)
                 last_sweep = now
 
+        if dl is not None and dl.poll() not in (None, 0) and not state["got_audio"]:
+            dl_err.seek(0)
+            err = dl_err.read().decode(errors="replace").strip().splitlines()
+            raise Fatal("download failed" + (f": {err[-1]}" if err else ""))
         if ff.poll() not in (None, 0) and not state["got_audio"]:
             ff_err.seek(0)
             err = ff_err.read().decode(errors="replace").strip().splitlines()
