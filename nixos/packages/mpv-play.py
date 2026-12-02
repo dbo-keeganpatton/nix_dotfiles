@@ -51,8 +51,8 @@ MPV = _tool("@mpv@", "mpv")
 YTDLP = _tool("@ytdlp@", "yt-dlp")
 
 # ── Look ────────────────────────────────────────────────────────────────────
-FILL = (133, 204, 247)        # sky-blue bars (fluid-planets waves)
-ACCENT = (218, 40, 214)       # magenta status icon (fluid-planets rim)
+FILL = (255, 170, 68)         # flame-amber bars (campfire)
+ACCENT = (204, 136, 240)      # lilac status icon (campfire rim light)
 BAR_CELLS = 6                 # target bar period (bar + gap), in terminal cells
 MIN_BARS, MAX_BARS = 10, 48
 GAP_FRACTION = 0.40           # share of each bar period left transparent

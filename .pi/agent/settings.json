@@ -3,7 +3,7 @@
   "defaultProvider": "claude-bridge",
   "defaultModel": "claude-sonnet-5-5",
   "hideThinkingBlock": true,
-  "theme": "fluid-planets",
+  "theme": "campfire",
   "packages": [
     "npm:pi-claude-bridge",
     "npm:@gotgenes/pi-subagents"
