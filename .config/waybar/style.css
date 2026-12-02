@@ -1,9 +1,11 @@
-/* Palette sampled from room-in-rainy-day wallpaper:
- *   deep teal  #0E2428   (shadowed walls)  -> module background
- *   mid teal   #215663   (room tone)       -> hover / muted
- *   rain cyan  #47DCF7   (window glow)     -> borders / glow
- *   lamp peach #F0A092   (desk lamp)       -> active / accent
- *   rose       #CC7D83   (lamp falloff)    -> warnings
+/* Palette sampled from peaceful-campfire wallpaper (matches pi "campfire" theme):
+ *   deep indigo #2A1860  (cave walls)      -> module background
+ *   violet      #6A4FB8  (cave rim)        -> borders / glow
+ *   muted lilac #9970CC  (inactive text)   -> workspaces / muted
+ *   flame amber #FFAA44  (fire)            -> active / accent
+ *   flame gold  #FFD060  (flame core)      -> warnings
+ *   rose        #FF6B7A  (magenta falloff) -> critical
+ *   lavender    #EDE0FF  (text)
  */
 
 * {
@@ -16,7 +18,7 @@
 
 window#waybar {
     background: rgba(0, 0, 0, 0.0);
-    color: #D4F3F8;
+    color: #EDE0FF;
 }
 
 #clock,
@@ -27,9 +29,9 @@ window#waybar {
 #tray,
 #workspaces,
 #custom-power {
-    background: rgba(14, 36, 40, 0.82);
-    border: 1px solid rgba(71, 220, 247, 0.35);
-    box-shadow: 0px 0px 5px 3px rgba(71, 220, 247, 0.14);
+    background: rgba(42, 24, 96, 0.82);
+    border: 1px solid rgba(106, 79, 184, 0.65);
+    box-shadow: 0px 0px 5px 3px rgba(106, 79, 184, 0.25);
     border-radius: 5px;
     padding: 0 10px;
     margin-top: 4px;
@@ -37,12 +39,12 @@ window#waybar {
 }
 
 #workspaces {
-    background: rgba(14, 36, 40, 0.82);
+    background: rgba(42, 24, 96, 0.82);
 }
 
 #workspaces button {
     padding: 0 9px;
-    color: #5FA3B3;
+    color: #9970CC;
 }
 
 #workspaces button label {
@@ -50,11 +52,11 @@ window#waybar {
 }
 
 #workspaces button.active {
-    color: #F0A092;
+    color: #FFAA44;
 }
 
 #workspaces button:hover {
-    background: rgba(71, 220, 247, 0.12);
+    background: rgba(255, 170, 68, 0.14);
     box-shadow: inherit;
     text-shadow: inherit;
 }
@@ -62,71 +64,71 @@ window#waybar {
 #battery {
     padding-left: 20px;
     padding-right: 20px;
-    border: 1px solid rgba(71, 220, 247, 0.35);
+    border: 1px solid rgba(106, 79, 184, 0.65);
     border-radius: 5px;
 }
 
 #cpu {
     padding-left: 20px;
     padding-right: 20px;
-    border: 1px solid rgba(71, 220, 247, 0.35);
+    border: 1px solid rgba(106, 79, 184, 0.65);
     border-radius: 5px;
 }
 
 #memory {
     padding-left: 20px;
     padding-right: 20px;
-    border: 1px solid rgba(71, 220, 247, 0.35);
+    border: 1px solid rgba(106, 79, 184, 0.65);
     border-radius: 5px;
 }
 
 #clock {
     padding-left: 20px;
     padding-right: 20px;
-    color: #D4F3F8;
+    color: #EDE0FF;
 }
 
 #wireplumber {
     padding-left: 20px;
     padding-right: 20px;
-    border: 1px solid rgba(71, 220, 247, 0.35);
+    border: 1px solid rgba(106, 79, 184, 0.65);
     border-radius: 5px;
 }
 
 #wireplumber.muted {
-    color: #4A7A86;
+    color: #6A5AB8;
 }
 
 #tray {
     padding-left: 12px;
     padding-right: 12px;
-    border: 1px solid rgba(71, 220, 247, 0.35);
+    border: 1px solid rgba(106, 79, 184, 0.65);
     border-radius: 5px;
 }
 
 #battery.charging {
-    color: #47DCF7;
+    color: #7DC4A8;
 }
 
 #battery.warning:not(.charging) {
-    color: #F0A092;
+    color: #FFD060;
 }
 
 #battery.critical:not(.charging) {
-    color: #E0606A;
+    color: #FF6B7A;
 }
 
 #custom-power {
     padding-left: 16px;
     padding-right: 16px;
     font-size: 18px;
-    color: #D4F3F8;
-    border: 1px solid rgba(71, 220, 247, 0.35);
+    color: #EDE0FF;
+    border: 1px solid rgba(106, 79, 184, 0.65);
     border-radius: 5px;
 }
 
 #custom-power:hover {
-    color: #F0A092;
-    border-color: rgba(240, 160, 146, 0.6);
-    box-shadow: 0px 0px 5px 3px rgba(240, 160, 146, 0.3);
+    color: #FFAA44;
+    border-color: rgba(255, 170, 68, 0.7);
+    box-shadow: 0px 0px 5px 3px rgba(255, 170, 68, 0.3);
 }
