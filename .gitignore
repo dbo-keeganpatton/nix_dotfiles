@@ -15,3 +15,5 @@
 !.config/fastfetch/
 !.config/btop/
 !.config/wofi/
+!.config/pcmanfm/
+.config/pcmanfm/default/

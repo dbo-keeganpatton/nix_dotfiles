@@ -1,0 +1,274 @@
+/* Campfire — GTK3 theme for PCManFM only (loaded via GTK_THEME=Campfire by
+ * the pcmanfm wrapper in nixos/packages/default.nix). Edit + restart pcmanfm.
+ *
+ * Palette sampled from the peaceful-campfire wallpaper (same as waybar/kitty/wofi):
+ *   night       #1E1245  view background
+ *   indigo      #2A1860  chrome (toolbar, side pane, menus)
+ *   surface     #302063  entries / buttons
+ *   selection   #4A2D8C
+ *   violet      #6A4FB8  borders
+ *   lilac       #9970CC  muted text
+ *   amber       #FFAA44  accent
+ *   gold        #FFD060  focus / highlight
+ *   rose        #FF6B7A  errors / destructive
+ *   lavender    #EDE0FF  text
+ */
+
+@import url("resource:///org/gtk/libgtk/theme/Adwaita/gtk-contained-dark.css");
+
+@define-color cf_night     #1E1245;
+@define-color cf_indigo    #2A1860;
+@define-color cf_surface   #302063;
+@define-color cf_selection #4A2D8C;
+@define-color cf_violet    #6A4FB8;
+@define-color cf_lilac     #9970CC;
+@define-color cf_amber     #FFAA44;
+@define-color cf_gold      #FFD060;
+@define-color cf_rose      #FF6B7A;
+@define-color cf_text      #EDE0FF;
+
+/* Standard names, for widgets that look them up */
+@define-color theme_bg_color            @cf_indigo;
+@define-color theme_fg_color            @cf_text;
+@define-color theme_base_color          @cf_night;
+@define-color theme_text_color          @cf_text;
+@define-color theme_selected_bg_color   @cf_selection;
+@define-color theme_selected_fg_color   @cf_text;
+@define-color insensitive_fg_color      @cf_lilac;
+@define-color borders                   @cf_violet;
+@define-color unfocused_borders         @cf_violet;
+@define-color warning_color             @cf_gold;
+@define-color error_color               @cf_rose;
+@define-color success_color             #7DC4A8;
+
+* {
+  outline-color: alpha(@cf_gold, 0.55);
+  -gtk-secondary-caret-color: @cf_amber;
+  caret-color: @cf_amber;
+}
+
+/* ---- Windows ---------------------------------------------------------- */
+window, window.background, dialog, messagedialog, .background {
+  background-color: @cf_indigo;
+  color: @cf_text;
+}
+
+/* ---- Views: icon view, list view, places pane, folder tree ------------ */
+.view, iconview, treeview, treeview.view, textview text,
+scrolledwindow viewport, list, scrolledwindow > widget {
+  background-color: @cf_night;
+  color: @cf_text;
+}
+
+.sidebar, .sidebar .view, .sidebar treeview, placessidebar, placessidebar list {
+  background-color: @cf_indigo;
+  color: @cf_text;
+  border-color: @cf_violet;
+}
+
+.view:selected, iconview:selected, treeview:selected, row:selected,
+.view:selected:focus, treeview:selected:focus, row:selected:focus,
+label:selected, *:selected {
+  background-color: @cf_selection;
+  color: @cf_text;
+}
+
+.view:hover, treeview:hover, row:hover {
+  background-color: alpha(@cf_amber, 0.10);
+}
+
+.view:selected:hover, treeview:selected:hover, row:selected:hover {
+  background-color: shade(@cf_selection, 1.15);
+}
+
+.rubberband, rubberband, .view rubberband, treeview rubberband, iconview rubberband {
+  background-color: alpha(@cf_amber, 0.18);
+  border: 1px solid @cf_amber;
+}
+
+treeview header button {
+  background: @cf_indigo;
+  color: @cf_lilac;
+  border-color: @cf_violet;
+  box-shadow: none;
+}
+treeview header button:hover { color: @cf_amber; }
+
+treeview.view:drop(active), .view:drop(active) {
+  box-shadow: inset 0 0 0 1px @cf_amber;
+}
+
+/* ---- Menus ------------------------------------------------------------ */
+menubar {
+  background-color: @cf_indigo;
+  color: @cf_text;
+  box-shadow: inset 0 -1px alpha(@cf_violet, 0.5);
+}
+menubar > menuitem:hover {
+  color: @cf_amber;
+  box-shadow: inset 0 -3px @cf_amber;
+}
+
+menu, .menu, .context-menu, popover, popover.background {
+  background-color: @cf_indigo;
+  color: @cf_text;
+  border: 1px solid @cf_violet;
+}
+menu menuitem:hover, .menu menuitem:hover, popover modelbutton:hover {
+  background-color: @cf_selection;
+  color: @cf_gold;
+}
+menu menuitem:disabled, menu menuitem:disabled label { color: alpha(@cf_lilac, 0.6); }
+menu separator { background-color: alpha(@cf_violet, 0.5); }
+menu menuitem accelerator { color: @cf_lilac; }
+menu check:checked, menu radio:checked { color: @cf_amber; }
+
+/* ---- Toolbar / path bar / buttons ------------------------------------- */
+toolbar, .toolbar, .primary-toolbar, headerbar, .titlebar {
+  background: @cf_indigo;
+  color: @cf_text;
+  border-color: @cf_violet;
+  box-shadow: none;
+}
+
+button {
+  background: @cf_surface;
+  background-image: none;
+  color: @cf_text;
+  border: 1px solid alpha(@cf_violet, 0.65);
+  box-shadow: none;
+  text-shadow: none;
+  -gtk-icon-shadow: none;
+}
+button:hover {
+  background: shade(@cf_surface, 1.25);
+  border-color: @cf_violet;
+  color: @cf_amber;
+}
+button:active, button:checked {
+  background: @cf_selection;
+  border-color: @cf_amber;
+  color: @cf_amber;
+}
+button:disabled { background: @cf_indigo; color: alpha(@cf_lilac, 0.5); }
+
+toolbar button, .toolbar button, button.flat, button.image-button.flat {
+  background: transparent;
+  border-color: transparent;
+}
+toolbar button:hover, .toolbar button:hover, button.flat:hover {
+  background: alpha(@cf_amber, 0.14);
+  border-color: transparent;
+}
+
+button.suggested-action { background: @cf_amber; color: @cf_night; border-color: @cf_amber; }
+button.suggested-action:hover { background: @cf_gold; color: @cf_night; }
+button.destructive-action { background: @cf_rose; color: @cf_night; border-color: @cf_rose; }
+
+/* ---- Entries (location bar, rename, search) --------------------------- */
+entry, spinbutton:not(.vertical), spinbutton entry {
+  background: @cf_surface;
+  background-image: none;
+  color: @cf_text;
+  border: 1px solid alpha(@cf_violet, 0.65);
+  box-shadow: none;
+}
+entry:focus, spinbutton:focus {
+  border-color: alpha(@cf_gold, 0.75);
+  box-shadow: 0 0 0 1px alpha(@cf_gold, 0.35);
+}
+entry selection, text selection, label selection, selection {
+  background-color: @cf_selection;
+  color: @cf_gold;
+}
+entry image { color: @cf_lilac; }
+entry progress { border-bottom-color: @cf_amber; }
+
+/* ---- Tabs ------------------------------------------------------------- */
+notebook, notebook > header {
+  background-color: @cf_indigo;
+  border-color: @cf_violet;
+}
+notebook > header tab {
+  color: @cf_lilac;
+  background: transparent;
+  box-shadow: none;
+}
+notebook > header tab:hover { color: @cf_text; box-shadow: inset 0 -3px alpha(@cf_amber, 0.4); }
+notebook > header tab:checked { color: @cf_amber; box-shadow: inset 0 -3px @cf_amber; }
+notebook > header tab button.flat { color: @cf_lilac; }
+notebook > header tab button.flat:hover { color: @cf_rose; background: transparent; }
+notebook > stack:not(:only-child) { background-color: @cf_night; }
+
+/* ---- Pane separator, frames, status bar ------------------------------- */
+paned > separator {
+  background-color: alpha(@cf_violet, 0.55);
+  background-image: none;
+  min-width: 1px;
+  min-height: 1px;
+}
+frame > border, scrolledwindow.frame, .frame { border-color: alpha(@cf_violet, 0.55); }
+separator { background-color: alpha(@cf_violet, 0.45); }
+
+statusbar {
+  background-color: @cf_indigo;
+  color: @cf_lilac;
+  border-top: 1px solid alpha(@cf_violet, 0.5);
+}
+
+/* ---- Scrollbars ------------------------------------------------------- */
+scrollbar { background-color: transparent; border: none; }
+scrollbar slider {
+  background-color: alpha(@cf_lilac, 0.55);
+  border: none;
+  min-width: 6px;
+  min-height: 6px;
+}
+scrollbar slider:hover { background-color: @cf_lilac; }
+scrollbar slider:active { background-color: @cf_amber; }
+
+/* ---- Toggles, progress, misc ------------------------------------------ */
+check, radio {
+  background: @cf_surface;
+  background-image: none;
+  border: 1px solid @cf_violet;
+  color: @cf_night;
+}
+check:checked, radio:checked {
+  background: @cf_amber;
+  border-color: @cf_amber;
+  color: @cf_night;
+}
+
+switch { background: @cf_surface; border-color: @cf_violet; }
+switch:checked { background: @cf_amber; }
+switch slider { background: @cf_text; border-color: @cf_violet; }
+
+progressbar trough, scale trough, levelbar trough {
+  background-color: @cf_surface;
+  border-color: @cf_violet;
+}
+progressbar progress, scale highlight, levelbar block.filled {
+  background-color: @cf_amber;
+  background-image: none;
+  border-color: @cf_amber;
+}
+scale slider { background: @cf_gold; border-color: @cf_amber; }
+
+combobox button.combo { background: @cf_surface; }
+
+tooltip, tooltip.background {
+  background-color: alpha(@cf_night, 0.95);
+  color: @cf_text;
+  border: 1px solid @cf_violet;
+}
+tooltip * { color: @cf_text; }
+
+infobar.error   > revealer > box { background-color: alpha(@cf_rose, 0.85); color: @cf_night; }
+infobar.warning > revealer > box { background-color: alpha(@cf_gold, 0.85); color: @cf_night; }
+infobar.info    > revealer > box { background-color: @cf_selection; color: @cf_text; }
+
+link, *:link { color: @cf_amber; }
+*:link:visited { color: @cf_lilac; }
+
+*:disabled { color: alpha(@cf_lilac, 0.6); }

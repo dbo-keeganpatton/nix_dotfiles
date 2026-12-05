@@ -81,6 +81,19 @@ let
     '';
   };
 
+  # PCManFM themed with the campfire palette. GTK_THEME only affects this
+  # process; the theme lives (live-editable) in ~/.config/pcmanfm/themes/Campfire.
+  pcmanfm-campfire = pkgs.symlinkJoin {
+    name = "pcmanfm-campfire";
+    paths = [ pkgs.pcmanfm ];
+    nativeBuildInputs = [ pkgs.makeWrapper ];
+    postBuild = ''
+      wrapProgram $out/bin/pcmanfm \
+        --set GTK_THEME Campfire \
+        --prefix XDG_DATA_DIRS : /home/keegan/.config/pcmanfm
+    '';
+  };
+
 in
 {
   environment.systemPackages = [
@@ -88,5 +101,6 @@ in
     dynamicWallpaperScript
     mpv-play
     kittybrowser
+    pcmanfm-campfire              # GUI File Manager (campfire theme)
   ];
 }
