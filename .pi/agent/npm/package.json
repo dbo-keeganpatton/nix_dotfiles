@@ -3,6 +3,7 @@
   "private": true,
   "dependencies": {
     "@gotgenes/pi-subagents": "^26.0.2",
+    "@meshkati/pi-claude-btw": "^0.2.0",
     "pi-claude-bridge": "^0.13.3"
   }
 }

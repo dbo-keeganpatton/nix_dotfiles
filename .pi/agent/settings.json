@@ -6,7 +6,8 @@
   "theme": "campfire",
   "packages": [
     "npm:pi-claude-bridge",
-    "npm:@gotgenes/pi-subagents"
+    "npm:@gotgenes/pi-subagents",
+    "npm:@meshkati/pi-claude-btw"
   ],
   "extensionChangelogVersions": {
     "{\"source\":\"npm:@gotgenes/pi-subagents\",\"scope\":\"user\"}": "26.0.2"
