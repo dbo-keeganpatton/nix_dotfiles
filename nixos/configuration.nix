@@ -26,7 +26,7 @@ in
   ];
 
   nix.settings.experimental-features = ["nix-command" "flakes"];
-  fonts.packages = [ pkgs.nerd-fonts.jetbrains-mono ];
+  fonts.packages = [ pkgs.nerd-fonts.jetbrains-mono pkgs.noto-fonts-cjk-sans pkgs._7-segment-font ];
 
 
   boot.loader.systemd-boot.enable                 = true;

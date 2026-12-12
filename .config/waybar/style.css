@@ -1,15 +1,17 @@
-/* Palette sampled from peaceful-campfire wallpaper (matches pi "campfire" theme):
- *   deep indigo #2A1860  (cave walls)      -> module background
- *   violet      #6A4FB8  (cave rim)        -> borders / glow
- *   muted lilac #9970CC  (inactive text)   -> workspaces / muted
- *   flame amber #FFAA44  (fire)            -> active / accent
- *   flame gold  #FFD060  (flame core)      -> warnings
- *   rose        #FF6B7A  (magenta falloff) -> critical
- *   lavender    #EDE0FF  (text)
+/* Evangelion-UI inspired bar, in the campfire palette.
+ *   deep indigo #2A1860  plate background
+ *   violet      #6A4FB8  borders / idle accent
+ *   muted lilac #9970CC  captions
+ *   amber       #FFAA44  active / accent
+ *   gold        #FFD060  warning
+ *   rose        #FF6B7A  critical
+ *   mint        #7DC4A8  ok / charging
+ *   lavender    #EDE0FF  text
+ * Pango markup in config.jsonc uses the same hex values.
  */
 
 * {
-    font-family: "Ubuntu Nerd Font", "Roboto", sans-serif;
+    font-family: "JetBrainsMono Nerd Font Mono", monospace;
     font-size: 16px;
     border: none;
     border-radius: 5px;
@@ -17,42 +19,73 @@
 }
 
 window#waybar {
-    background: rgba(0, 0, 0, 0.0);
+    background: rgba(0, 0, 0, 0);
     color: #EDE0FF;
 }
 
-#clock,
+/* Every module is a plate: indigo glass, violet frame, a thick accent bar on the left. */
+#custom-clock,
+#battery,
 #memory,
 #cpu,
-#battery,
 #wireplumber,
 #tray,
 #workspaces,
 #custom-power {
     background: rgba(42, 24, 96, 0.82);
     border: 1px solid rgba(106, 79, 184, 0.65);
+    border-left: 3px solid #6A4FB8;
     box-shadow: 0px 0px 5px 3px rgba(106, 79, 184, 0.25);
-    border-radius: 5px;
-    padding: 0 10px;
+    padding: 0 14px;
     margin-top: 4px;
     margin-left: 4px;
 }
 
+#custom-power {
+    padding: 0 14px;
+    font-size: 20px;
+}
+
+#custom-power:hover {
+    color: #FFAA44;
+    border-color: rgba(255, 170, 68, 0.7);
+    border-left-color: #FFAA44;
+    box-shadow: 0px 0px 5px 3px rgba(255, 170, 68, 0.3);
+}
+
+/* Segment digits vary in width, so pin the plate size to stop it jittering. */
+#custom-clock {
+    border-left: 1px solid rgba(106, 79, 184, 0.65);
+    min-width: 140px;
+}
+
+#tray {
+    padding: 0 10px;
+}
+
+/* Workspaces: numbered, the active one gets a soft amber highlight. */
 #workspaces {
-    background: rgba(42, 24, 96, 0.82);
+    padding: 0 4px;
+    border-left-width: 1px;
 }
 
 #workspaces button {
     padding: 0 9px;
+    margin: 3px 1px;
     color: #9970CC;
-}
-
-#workspaces button label {
-    font-size: 24px;
+    border: 1px solid transparent;
+    border-radius: 3px;
 }
 
 #workspaces button.active {
     color: #FFAA44;
+    background: rgba(255, 170, 68, 0.18);
+    box-shadow: 0px 0px 6px 1px rgba(255, 170, 68, 0.18);
+}
+
+#workspaces button.urgent {
+    color: #FF6B7A;
+    border-color: #FF6B7A;
 }
 
 #workspaces button:hover {
@@ -61,74 +94,49 @@ window#waybar {
     text-shadow: inherit;
 }
 
-#battery {
-    padding-left: 20px;
-    padding-right: 20px;
-    border: 1px solid rgba(106, 79, 184, 0.65);
-    border-radius: 5px;
-}
-
-#cpu {
-    padding-left: 20px;
-    padding-right: 20px;
-    border: 1px solid rgba(106, 79, 184, 0.65);
-    border-radius: 5px;
-}
-
-#memory {
-    padding-left: 20px;
-    padding-right: 20px;
-    border: 1px solid rgba(106, 79, 184, 0.65);
-    border-radius: 5px;
-}
-
-#clock {
-    padding-left: 20px;
-    padding-right: 20px;
-    color: #EDE0FF;
-}
-
-#wireplumber {
-    padding-left: 20px;
-    padding-right: 20px;
-    border: 1px solid rgba(106, 79, 184, 0.65);
-    border-radius: 5px;
-}
-
-#wireplumber.muted {
-    color: #6A5AB8;
-}
-
-#tray {
-    padding-left: 12px;
-    padding-right: 12px;
-    border: 1px solid rgba(106, 79, 184, 0.65);
-    border-radius: 5px;
-}
-
-#battery.charging {
+/* States. The left accent bar carries the colour. */
+#battery.charging,
+#battery.plugged {
+    border-left-color: #7DC4A8;
     color: #7DC4A8;
 }
 
-#battery.warning:not(.charging) {
+#battery.warning:not(.charging),
+#memory.warning,
+#cpu.warning {
+    border-left-color: #FFD060;
     color: #FFD060;
 }
 
-#battery.critical:not(.charging) {
+#battery.critical:not(.charging),
+#memory.critical,
+#cpu.critical {
+    border-left-color: #FF6B7A;
     color: #FF6B7A;
 }
 
-#custom-power {
-    padding-left: 16px;
-    padding-right: 16px;
-    font-size: 18px;
-    color: #EDE0FF;
-    border: 1px solid rgba(106, 79, 184, 0.65);
-    border-radius: 5px;
+#battery.critical:not(.charging) {
+    animation-name: eva-alarm;
+    animation-duration: 1s;
+    animation-timing-function: steps(2, start);
+    animation-iteration-count: infinite;
+    animation-direction: alternate;
 }
 
-#custom-power:hover {
-    color: #FFAA44;
-    border-color: rgba(255, 170, 68, 0.7);
-    box-shadow: 0px 0px 5px 3px rgba(255, 170, 68, 0.3);
+@keyframes eva-alarm {
+    to {
+        background: rgba(255, 107, 122, 0.35);
+        box-shadow: 0px 0px 8px 3px rgba(255, 107, 122, 0.55);
+    }
+}
+
+#wireplumber.muted {
+    border-left-color: #6A5AB8;
+    color: #6A5AB8;
+}
+
+tooltip {
+    background: rgba(30, 18, 69, 0.96);
+    border: 1px solid rgba(106, 79, 184, 0.8);
+    color: #EDE0FF;
 }

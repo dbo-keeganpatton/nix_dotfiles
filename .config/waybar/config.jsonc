@@ -1,78 +1,81 @@
 {
-    // Global Settings
+    // Evangelion-style bar: millisecond clock, meters, Japanese captions.
+    // Palette lives in style.css; the markup colours below match it.
     "layer": "top",
-	  "mod": "dock",
+    "mod": "dock",
     "exclusive": true,
     "passthrough": false,
     "gtk-layer-shell": true,
-    "reload_style_on_change": true, 
-    "height": 28,
+    "reload_style_on_change": true,
+    "height": 38,
     "margin-left": 8,
     "margin-right": 8,
     "margin-top": 0,
     "margin-bottom": 0,
-    "spacing": 0, 
+    "spacing": 0,
 
-
-    // Module Selection
-    "modules-left": ["custom/power", "clock", "battery"],
+    "modules-left": ["custom/power", "custom/clock", "battery"],
     "modules-center": ["hyprland/workspaces"],
-    "modules-right": [
-        "tray",
-        "wireplumber",
-        "memory",
-        "cpu"
-    ],
+    "modules-right": ["tray", "wireplumber", "memory", "cpu"],
 
-
-    // Module Configurations
-    "clock": {
-        "tooltip-format": "<big>{:%Y %B}</big>\n<tt><small>{calendar}</small></tt>",
-        "format": "{:%I:%M %p}",
-        "format-alt": "{:%Y-%m-%d}"
-    },
-
-    "cpu": { 
-      "format": "⏣ {usage}%",
-      "interval": 1
-    },
-
-    "memory": { 
-      "format": "▦ {percentage}%",
-      "interval": 1
+    // Millisecond clock: a long-running script that prints a JSON line every ~33 ms.
+    "custom/clock": {
+        "exec": "~/.config/waybar/scripts/eva-clock.py",
+        "return-type": "json",
+        "format": "{}",
+        "tooltip": true
     },
 
     "battery": {
         "states": { "warning": 30, "critical": 15 },
-        "format": "{icon} {capacity}%",
-        "format-charging": "󰂄 {capacity}%",
-        "format-full": "󰁹 full",
-        "format-icons": ["󰂎", "󰁺", "󰁻", "󰁼", "󰁽", "󰁾", "󰁿", "󰂀", "󰂁", "󰁹"]
-    },
-
-    "wireplumber": {
-        "format": "♪ {volume}%",
-        "format-muted": "♪ mute",
-        "on-click": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle",
-        "scroll-step": 5
-    },
-
-    "tray": {
-        "spacing": 8
-    },
-    
-    
-    "custom/power": {
-        "format": "⏻",
-        "tooltip": false,
-        "on-click": "~/.config/waybar/scripts/power-menu.sh"
+        "interval": 5,
+        "format-time": "{H}:{m}",
+        "format": "<span size='x-large' foreground='#9970CC'>󰁹</span> {icon} <span font_family='7-Segment' size='x-large'>{capacity:>3}</span>% <span size='x-large' foreground='#9970CC'>󰥔</span> <span font_family='7-Segment' size='x-large'>{time}</span>",
+        "format-charging": "<span size='x-large' foreground='#9970CC'>󰂄</span> {icon} <span font_family='7-Segment' size='x-large'>{capacity:>3}</span>% <span size='x-large' foreground='#9970CC'>󰥔</span> <span font_family='7-Segment' size='x-large'>{time}</span>",
+        "format-plugged": "<span size='x-large' foreground='#9970CC'>󰂄</span> {icon} <span font_family='7-Segment' size='x-large'>{capacity:>3}</span>%",
+        "format-full": "<span size='x-large' foreground='#9970CC'>󰁹</span> {icon} <span font_family='7-Segment' size='x-large'>{capacity:>3}</span>%",
+        "format-icons": ["<span size='large' rise='2700'>▯▯▯▯▯</span>", "<span size='large' rise='2700'>▮▯▯▯▯</span>", "<span size='large' rise='2700'>▮▮▯▯▯</span>", "<span size='large' rise='2700'>▮▮▮▯▯</span>", "<span size='large' rise='2700'>▮▮▮▮▯</span>", "<span size='large' rise='2700'>▮▮▮▮▮</span>"],
+        "tooltip-format": "{timeTo}\n{power} W"
     },
 
     "hyprland/workspaces": {
         "format": "{icon}",
         "format-icons": {
-          "default": "☣︎",
-          "active": "ִֶָ🥀"
+            "1": "01", "2": "02", "3": "03", "4": "04", "5": "05",
+            "6": "06", "7": "07", "8": "08", "9": "09", "10": "10",
+            "default": "··"
         }
+    },
+
+    "wireplumber": {
+        "format": "<span size='x-large' foreground='#9970CC'>󰕾</span> {icon} <span font_family='7-Segment' size='x-large'>{volume:>3}</span>%",
+        "format-muted": "<span size='x-large' foreground='#9970CC'>󰕾</span> <span foreground='#6A5AB8'>MUTE</span>",
+        "format-icons": ["<span size='large' rise='2700'>▯▯▯▯▯</span>", "<span size='large' rise='2700'>▮▯▯▯▯</span>", "<span size='large' rise='2700'>▮▮▯▯▯</span>", "<span size='large' rise='2700'>▮▮▮▯▯</span>", "<span size='large' rise='2700'>▮▮▮▮▯</span>", "<span size='large' rise='2700'>▮▮▮▮▮</span>"],
+        "on-click": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle",
+        "scroll-step": 5
+    },
+
+    "memory": {
+        "interval": 1,
+        "format": "<span size='x-large' foreground='#9970CC'>󰍛</span> {icon} <span font_family='7-Segment' size='x-large'>{percentage:>3}</span>%",
+        "format-icons": ["<span size='large' rise='2700'>▯▯▯▯▯</span>", "<span size='large' rise='2700'>▮▯▯▯▯</span>", "<span size='large' rise='2700'>▮▮▯▯▯</span>", "<span size='large' rise='2700'>▮▮▮▯▯</span>", "<span size='large' rise='2700'>▮▮▮▮▯</span>", "<span size='large' rise='2700'>▮▮▮▮▮</span>"],
+        "states": { "warning": 75, "critical": 90 }
+    },
+
+    "cpu": {
+        "interval": 1,
+        "format": "<span size='x-large' foreground='#9970CC'>󰓅</span> {icon} <span font_family='7-Segment' size='x-large'>{usage:>3}</span>%",
+        "format-icons": ["<span size='large' rise='2700'>▯▯▯▯▯</span>", "<span size='large' rise='2700'>▮▯▯▯▯</span>", "<span size='large' rise='2700'>▮▮▯▯▯</span>", "<span size='large' rise='2700'>▮▮▮▯▯</span>", "<span size='large' rise='2700'>▮▮▮▮▯</span>", "<span size='large' rise='2700'>▮▮▮▮▮</span>"],
+        "states": { "warning": 75, "critical": 90 }
+    },
+
+    "tray": {
+        "spacing": 8
+    },
+
+    "custom/power": {
+        "format": "⏻",
+        "tooltip": false,
+        "on-click": "~/.config/waybar/scripts/power-menu.sh"
     }
 }
