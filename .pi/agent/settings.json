@@ -10,6 +10,7 @@
     "npm:@meshkati/pi-claude-btw"
   ],
   "extensionChangelogVersions": {
-    "{\"source\":\"npm:@gotgenes/pi-subagents\",\"scope\":\"user\"}": "26.0.2"
+    "{\"source\":\"npm:@gotgenes/pi-subagents\",\"scope\":\"user\"}": "26.0.2",
+    "{\"source\":\"npm:@meshkati/pi-claude-btw\",\"scope\":\"user\"}": "0.2.0"
   }
 }
