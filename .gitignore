@@ -17,3 +17,12 @@
 !.config/wofi/
 !.config/pcmanfm/
 .config/pcmanfm/default/
+
+# pi agent: runtime state, transcripts, logs (never track)
+.pi/agent/auth.json
+.pi/agent/sessions/
+.pi/agent/claude-bridge/
+.pi/agent/claude-bridge-diag.log
+.pi/agent/models-store.json
+.pi/agent/npm/node_modules/
+*.log

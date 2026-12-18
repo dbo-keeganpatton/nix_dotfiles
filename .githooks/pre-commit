@@ -1,0 +1,15 @@
+#!/usr/bin/env bash
+# block commits that look like they contain secrets or pi runtime state
+set -u
+files=$(git diff --cached --name-only --diff-filter=ACM)
+[ -z "$files" ] && exit 0
+bad=$(echo "$files" | grep -E '(^|/)(auth\.json|hosts\.yml|settings\.local\.json)$|\.pi/agent/(sessions|claude-bridge)/|\.log$|\.(pem|key)$|id_(rsa|ed25519)')
+pat='(sk-[A-Za-z0-9_-]{20,}|sk-ant-[A-Za-z0-9_-]{10,}|gh[pousr]_[A-Za-z0-9]{30,}|AKIA[0-9A-Z]{16}|-----BEGIN [A-Z ]*PRIVATE KEY-----|(api[_-]?key|token|secret|password)"?[[:space:]]*[:=][[:space:]]*"[A-Za-z0-9/+_=-]{20,}")'
+hits=$(git diff --cached -U0 --no-color -- $files | grep -E '^\+[^+]' | grep -iE "$pat" | cut -c1-80)
+if [ -n "$bad" ] || [ -n "$hits" ]; then
+  echo "pre-commit: possible secrets/runtime state staged:" >&2
+  [ -n "$bad" ] && echo "$bad" >&2
+  [ -n "$hits" ] && echo "$hits" | sed 's/^/  match: /' >&2
+  echo "Override with: git commit --no-verify" >&2
+  exit 1
+fi
