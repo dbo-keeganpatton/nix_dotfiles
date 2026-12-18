@@ -1,0 +1,20 @@
+--- a/nixos/packages/default.nix
++++ b/nixos/packages/default.nix
+@@ -94,6 +94,9 @@
+     '';
+   };
+ 
++  # pi inside a bubblewrap sandbox (see .pi/agent/sandbox/pi-safe.sh)
++  pi-safe = import ../../.pi/agent/sandbox/pi-safe.nix { inherit pkgs unstable; };
++
+ in
+ {
+   environment.systemPackages = [
+@@ -101,6 +104,7 @@
+     dynamicWallpaperScript
+     mpv-play
+     kittybrowser
++    pi-safe                       # pi in a bubblewrap sandbox
+     pcmanfm-campfire              # GUI File Manager (campfire theme)
+   ];
+ }
