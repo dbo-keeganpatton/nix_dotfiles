@@ -8,6 +8,12 @@ let
 
   zen-browser = inputs.zen-browser-flake.packages.${pkgs.system}.default;
 
+  # claude-code pinned ahead of nixpkgs-unstable (for Opus/Sonnet 5.6).
+  # Bump: curl -fsSL https://downloads.claude.ai/claude-code-releases/<ver>/manifest.zst.json
+  claude-code = unstable.claude-code.override {
+    manifest = lib.importJSON ./packages/claude-code-manifest.json;
+  };
+
 in
 {
 
@@ -89,7 +95,7 @@ in
     discord-ptb                   # discord chat
     gnome-calendar                # Calendar App
     starship                      # Command Line Prompt Customizer
-    unstable.claude-code          # CLI AI Coding agent
+    claude-code                   # CLI AI Coding agent
     unstable.pi-coding-agent      # Coding agent CLI
     herdr                         # Terminal multiplexer for coding agents
     python3                       # Python Runtime
