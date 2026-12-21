@@ -25,6 +25,7 @@ window#waybar {
 
 /* Every module is a plate: indigo glass, violet frame, a thick accent bar on the left. */
 #custom-clock,
+#custom-weather,
 #battery,
 #memory,
 #cpu,
@@ -128,6 +129,32 @@ window#waybar {
         background: rgba(255, 107, 122, 0.35);
         box-shadow: 0px 0px 8px 3px rgba(255, 107, 122, 0.55);
     }
+}
+
+/* Weather: accent bar follows the sky. */
+#custom-weather.rain,
+#custom-weather.drizzle,
+#custom-weather.showers {
+    border-left-color: #6A9FE0;
+}
+
+#custom-weather.snow,
+#custom-weather.grains,
+#custom-weather.fog {
+    border-left-color: #EDE0FF;
+}
+
+#custom-weather.thunderstorm,
+#custom-weather.hail {
+    border-left-color: #FFD060;
+}
+
+#custom-weather.clear {
+    border-left-color: #FFAA44;
+}
+
+#custom-weather.stale {
+    border-left-color: #FF6B7A;
 }
 
 #wireplumber.muted {

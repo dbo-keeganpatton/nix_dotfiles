@@ -16,13 +16,25 @@
 
     "modules-left": ["custom/power", "custom/clock", "battery"],
     "modules-center": ["hyprland/workspaces"],
-    "modules-right": ["tray", "wireplumber", "memory", "cpu"],
+    "modules-right": ["custom/weather", "tray", "wireplumber", "memory", "cpu"],
 
     // Millisecond clock: a long-running script that prints a JSON line every ~33 ms.
     "custom/clock": {
         "exec": "~/.config/waybar/scripts/eva-clock.py",
         "return-type": "json",
         "format": "{}",
+        "tooltip": true
+    },
+
+    // Weather via Open-Meteo for wherever you are (geoclue WiFi positioning, IP fallback).
+    // Pin a place by passing it: eva-weather.py 'Bentonville, Arkansas'. Click to refresh.
+    "custom/weather": {
+        "exec": "~/.config/waybar/scripts/eva-weather.py",
+        "return-type": "json",
+        "format": "{}",
+        "interval": 900,
+        "signal": 8,
+        "on-click": "pkill -RTMIN+8 waybar",
         "tooltip": true
     },
 
