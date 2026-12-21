@@ -14,9 +14,9 @@
     "margin-bottom": 0,
     "spacing": 0,
 
-    "modules-left": ["custom/power", "custom/clock", "battery"],
+    "modules-left": ["custom/power", "custom/clock", "custom/weather", "battery"],
     "modules-center": ["hyprland/workspaces"],
-    "modules-right": ["custom/weather", "tray", "wireplumber", "memory", "cpu"],
+    "modules-right": ["tray", "wireplumber", "memory", "cpu"],
 
     // Millisecond clock: a long-running script that prints a JSON line every ~33 ms.
     "custom/clock": {

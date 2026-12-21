@@ -173,8 +173,8 @@ def render(data: dict, stale: bool, error: str = "") -> dict:
     temp = round(cur["temperature_2m"])
 
     text = (
-        f"<span size='x-large' foreground='{AMBER}'>{icon}</span> "
-        f"<span font_family='7-Segment' size='x-large' foreground='{TEXT}'>{temp:>3}</span>"
+        f"<span font_family='JetBrainsMono Nerd Font Propo' size='x-large' foreground='{AMBER}'>{icon}</span> "
+        f"<span font_family='7-Segment' size='x-large' foreground='{TEXT}'>{temp}</span>"
         f"<span foreground='{DIM}'>{deg}</span>"
     )
     if stale:
