@@ -94,6 +94,9 @@ let
     '';
   };
 
+  # pi inside a bubblewrap sandbox (see .pi/agent/sandbox/pi-safe.sh)
+  pi-safe = import ../../.pi/agent/sandbox/pi-safe.nix { inherit pkgs unstable; };
+
 in
 {
   environment.systemPackages = [
@@ -101,6 +104,7 @@ in
     dynamicWallpaperScript
     mpv-play
     kittybrowser
+    pi-safe                       # pi in a bubblewrap sandbox
     pcmanfm-campfire              # GUI File Manager (campfire theme)
   ];
 }

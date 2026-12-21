@@ -109,6 +109,7 @@ in
     cargo                         # Rust Package Manager
     krita                         # Vector graphic editor
     nmap                          # Network Application
+    uv                            # Python pkg manager
     gimp
     btop-cuda                     # Btop Version for GPU monitoring
     ffmpeg
