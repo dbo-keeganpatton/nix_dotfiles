@@ -21,6 +21,17 @@ Use subagents when work splits into independent pieces that can run in parallel 
 
 After completing a non-trivial change, spawn a review subagent before reporting done. Give it the goal and the diff or changed files, and ask it to look for bugs, missed edge cases, regressions, convention violations and missing tests. Fix valid findings, re-verify, and mention anything you deliberately declined. Skip review only for trivial edits (typos, comments, formatting).
 
+## Clean up feature branches
+
+When a feature or effort is complete, clean up the git branches you created for it as the final step; don't leave them behind.
+
+- Only clean up once the work is merged (verify with `git branch --merged <base>` or the PR state), the base branch is up to date, and you are not on the branch being deleted.
+- Delete the local branch with `git branch -d` (never `-D` on your own). Delete the remote branch (`git push origin --delete <branch>`) only if it was pushed and its PR is merged or closed.
+- Remove any worktrees tied to the branch (`git worktree remove`) and prune stale refs (`git fetch --prune`).
+- If a branch is unmerged, has unpushed commits, or you didn't create it, do not delete it. Tell the user and ask.
+- Never touch `main`/`master`, the user's own in-progress branches, or branches belonging to other efforts.
+- Report which branches were deleted and which were kept, with the reason.
+
 ## Communication
 
 Be concise and direct. Lead with the outcome, then the key reasoning and tradeoffs. Challenge poor assumptions respectfully. Reference code as `path:line`.
