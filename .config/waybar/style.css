@@ -1,12 +1,12 @@
-/* Evangelion-UI inspired bar, in the campfire palette.
- *   deep indigo #2A1860  plate background
- *   violet      #6A4FB8  borders / idle accent
- *   muted lilac #9970CC  captions
- *   amber       #FFAA44  active / accent
- *   gold        #FFD060  warning
+/* Evangelion-UI inspired bar, in the wallpaper (christmas) palette.
+ *   deep teal   #12292E  plate background
+ *   teal        #2F7F78  borders / idle accent
+ *   muted teal  #6FA39C  captions
+ *   mint        #8CF5D0  active / accent
+ *   gold        #F2D77A  warning
  *   rose        #FF6B7A  critical
- *   mint        #7DC4A8  ok / charging
- *   lavender    #EDE0FF  text
+ *   mint        #7FD99A  ok / charging
+ *   frost       #D8F2EA  text
  * Pango markup in config.jsonc uses the same hex values.
  */
 
@@ -20,7 +20,7 @@
 
 window#waybar {
     background: rgba(0, 0, 0, 0);
-    color: #EDE0FF;
+    color: #D8F2EA;
 }
 
 /* Every module is a plate: indigo glass, violet frame, a thick accent bar on the left. */
@@ -33,10 +33,10 @@ window#waybar {
 #tray,
 #workspaces,
 #custom-power {
-    background: rgba(42, 24, 96, 0.82);
-    border: 1px solid rgba(106, 79, 184, 0.65);
-    border-left: 3px solid #6A4FB8;
-    box-shadow: 0px 0px 5px 3px rgba(106, 79, 184, 0.25);
+    background: rgba(18, 41, 46, 0.82);
+    border: 1px solid rgba(47, 127, 120, 0.65);
+    border-left: 3px solid #2F7F78;
+    box-shadow: 0px 0px 5px 3px rgba(47, 127, 120, 0.25);
     padding: 0 14px;
     margin-top: 4px;
     margin-left: 4px;
@@ -48,15 +48,15 @@ window#waybar {
 }
 
 #custom-power:hover {
-    color: #FFAA44;
-    border-color: rgba(255, 170, 68, 0.7);
-    border-left-color: #FFAA44;
-    box-shadow: 0px 0px 5px 3px rgba(255, 170, 68, 0.3);
+    color: #8CF5D0;
+    border-color: rgba(140, 245, 208, 0.7);
+    border-left-color: #8CF5D0;
+    box-shadow: 0px 0px 5px 3px rgba(140, 245, 208, 0.3);
 }
 
 /* Segment digits vary in width, so pin the plate size to stop it jittering. */
 #custom-clock {
-    border-left: 1px solid rgba(106, 79, 184, 0.65);
+    border-left: 1px solid rgba(47, 127, 120, 0.65);
     min-width: 140px;
 }
 
@@ -73,15 +73,15 @@ window#waybar {
 #workspaces button {
     padding: 0 9px;
     margin: 3px 1px;
-    color: #9970CC;
+    color: #6FA39C;
     border: 1px solid transparent;
     border-radius: 3px;
 }
 
 #workspaces button.active {
-    color: #FFAA44;
-    background: rgba(255, 170, 68, 0.18);
-    box-shadow: 0px 0px 6px 1px rgba(255, 170, 68, 0.18);
+    color: #8CF5D0;
+    background: rgba(140, 245, 208, 0.18);
+    box-shadow: 0px 0px 6px 1px rgba(140, 245, 208, 0.18);
 }
 
 #workspaces button.urgent {
@@ -90,7 +90,7 @@ window#waybar {
 }
 
 #workspaces button:hover {
-    background: rgba(255, 170, 68, 0.14);
+    background: rgba(140, 245, 208, 0.14);
     box-shadow: inherit;
     text-shadow: inherit;
 }
@@ -98,15 +98,15 @@ window#waybar {
 /* States. The left accent bar carries the colour. */
 #battery.charging,
 #battery.plugged {
-    border-left-color: #7DC4A8;
-    color: #7DC4A8;
+    border-left-color: #7FD99A;
+    color: #7FD99A;
 }
 
 #battery.warning:not(.charging),
 #memory.warning,
 #cpu.warning {
-    border-left-color: #FFD060;
-    color: #FFD060;
+    border-left-color: #F2D77A;
+    color: #F2D77A;
 }
 
 #battery.critical:not(.charging),
@@ -135,22 +135,22 @@ window#waybar {
 #custom-weather.rain,
 #custom-weather.drizzle,
 #custom-weather.showers {
-    border-left-color: #6A9FE0;
+    border-left-color: #5FA8D8;
 }
 
 #custom-weather.snow,
 #custom-weather.grains,
 #custom-weather.fog {
-    border-left-color: #EDE0FF;
+    border-left-color: #D8F2EA;
 }
 
 #custom-weather.thunderstorm,
 #custom-weather.hail {
-    border-left-color: #FFD060;
+    border-left-color: #F2D77A;
 }
 
 #custom-weather.clear {
-    border-left-color: #FFAA44;
+    border-left-color: #8CF5D0;
 }
 
 #custom-weather.stale {
@@ -158,12 +158,12 @@ window#waybar {
 }
 
 #wireplumber.muted {
-    border-left-color: #6A5AB8;
-    color: #6A5AB8;
+    border-left-color: #3F8F86;
+    color: #3F8F86;
 }
 
 tooltip {
-    background: rgba(30, 18, 69, 0.96);
-    border: 1px solid rgba(106, 79, 184, 0.8);
-    color: #EDE0FF;
+    background: rgba(11, 26, 32, 0.96);
+    border: 1px solid rgba(47, 127, 120, 0.8);
+    color: #D8F2EA;
 }

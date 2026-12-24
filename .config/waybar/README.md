@@ -2,8 +2,8 @@
 
 # Waybar
 
-Evangelion-UI inspired bar in the campfire palette (indigo plates, violet frames,
-amber accent, rose for critical).
+Evangelion-UI inspired bar in the christmas-wallpaper palette (teal plates, mint frames,
+mint accent, rose for critical).
 
 - **Clock**: millisecond clock from `scripts/eva-clock.py`, a long-running script that
   prints a JSON line every ~33 ms (`STEP` in the script trades smoothness for CPU).

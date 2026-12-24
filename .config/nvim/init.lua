@@ -170,6 +170,16 @@ require("nvim-tree").setup({
 require("gruvbox").setup({
   terminal_colors = true,
   transparent_mode = true, -- Enables transparency
+  -- Palette aligned with the current wallpaper (minimal christmas: teal night, mint glow, gold)
+  palette_overrides = {
+    dark0 = "#0B1A20", dark1 = "#12292E", dark2 = "#17383B", dark3 = "#1E4A4A", dark4 = "#2F7F78",
+    light0 = "#D8F2EA", light1 = "#D8F2EA", light2 = "#B6E8D8", light3 = "#9FD8E8", light4 = "#6FA39C",
+    bright_red = "#FF6B7A", bright_green = "#7FD99A", bright_yellow = "#F2D77A",
+    bright_blue = "#5FA0D8", bright_purple = "#E0A0C8", bright_aqua = "#8CF5D0", bright_orange = "#D9A94A",
+    neutral_red = "#E8788A", neutral_green = "#5FC98F", neutral_yellow = "#D9B04A",
+    neutral_blue = "#4F8FC0", neutral_purple = "#C890B8", neutral_aqua = "#60B8A0", neutral_orange = "#C89A40",
+    gray = "#5E8A88",
+  },
 })
 
 vim.cmd("colorscheme gruvbox")

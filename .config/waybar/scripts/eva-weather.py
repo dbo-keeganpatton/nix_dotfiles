@@ -24,9 +24,9 @@ import time
 import urllib.parse
 import urllib.request
 
-DIM = "#9970CC"    # captions
-TEXT = "#EDE0FF"   # main digits
-AMBER = "#FFAA44"  # accent
+DIM = "#6FA39C"    # captions
+TEXT = "#D8F2EA"   # main digits
+AMBER = "#8CF5D0"  # accent
 ROSE = "#FF6B7A"   # stale / error
 
 CACHE_DIR = os.environ.get("XDG_CACHE_HOME", os.path.expanduser("~/.cache"))

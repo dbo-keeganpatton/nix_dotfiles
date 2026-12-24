@@ -3,7 +3,7 @@
   "defaultProvider": "claude-bridge",
   "defaultModel": "claude-sonnet-5-5",
   "hideThinkingBlock": true,
-  "theme": "campfire",
+  "theme": "christmas",
   "packages": [
     "npm:pi-claude-bridge",
     "npm:@gotgenes/pi-subagents",

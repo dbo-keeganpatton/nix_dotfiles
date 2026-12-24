@@ -9,9 +9,9 @@ import sys
 import time
 
 STEP = 0.033
-DIM = "#9970CC"   # captions / separators
-TEXT = "#EDE0FF"  # main digits
-AMBER = "#FFAA44"  # milliseconds
+DIM = "#6FA39C"   # captions / separators
+TEXT = "#D8F2EA"  # main digits
+AMBER = "#8CF5D0"  # milliseconds
 
 DAYS = ("MON", "TUE", "WED", "THU", "FRI", "SAT", "SUN")
 
