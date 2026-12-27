@@ -4,11 +4,19 @@
   "logo": {
     "source": "/home/keegan/.config/fastfetch/logo.txt",
     "type": "auto",
+    "color": { "1": "#6FCF8A" },
     "width": 15,      
     "height": 12,     
     "padding": {
       "top": 5,
       "right": 1
+    }
+  },
+
+  "display": {
+    "color": {
+      "keys": "#6FCF8A",
+      "title": "#6FCF8A"
     }
   },
 
