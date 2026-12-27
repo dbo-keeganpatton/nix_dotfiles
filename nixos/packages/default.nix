@@ -3,7 +3,7 @@
 let
   unstable = pkgs-unstable;
 
-  constantWall  = "/home/keegan/.config/waypaper/Wallpapers/1216331.jpg";
+  constantWall  = "/home/keegan/.config/waypaper/Wallpapers/sailor-moon.1920x1080.mp4";
   morningWall   = "/home/keegan/.config/waypaper/Wallpapers/persona-3-rooftop-sunset.1920x1080.mp4";
   afternoonWall = "/home/keegan/.config/waypaper/Wallpapers/c7fd270208_final-fantasy-vii-buster-sword-live-wallpaper-wallsflow-com.mp4";
   eveningWall   = "/home/keegan/.config/waypaper/Wallpapers/oblivion-fireplace-pixel.1920x1080.mp4";
