@@ -1,4 +1,4 @@
-@import "colors.generated.css";
+@import url("file:///home/keegan/.config/wofi/colors.generated.css");
 window {
   background: transparent;
   border: none;

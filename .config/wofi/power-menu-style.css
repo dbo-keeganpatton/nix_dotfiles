@@ -1,4 +1,4 @@
-@import "colors.generated.css";
+@import url("file:///home/keegan/.config/wofi/colors.generated.css");
 window {
   background: alpha(@deep, 0.92);
   border: 1px solid alpha(@idle, 0.7);

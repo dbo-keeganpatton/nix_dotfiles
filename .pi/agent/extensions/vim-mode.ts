@@ -128,10 +128,19 @@ class VimEditor extends CustomEditor {
 
 	constructor(...args: ConstructorParameters<typeof CustomEditor>) {
 		super(...args);
-		// The base render() lays text out via a private layoutText(); wrap it so visual
-		// mode can paint the selection into the row text before the cursor is drawn.
-		const base = (this as any).layoutText.bind(this) as (width: number) => LayoutRow[];
-		(this as any).layoutText = (width: number) => this.paintSelection(base(width), width);
+		// The base render() builds its visible rows through a private layoutRows(); wrap it so
+		// visual mode can paint the selection into the row text before the cursor is drawn.
+		// If a pi update renames it, visual mode just loses its highlight instead of crashing.
+		const self = this as any;
+		if (typeof self.layoutRows === "function") {
+			const base = self.layoutRows.bind(this) as (layout: { rows: unknown[] }, start: number, end: number, cursorRow: number) => LayoutRow[];
+			self.layoutRows = (layout: { rows: unknown[] }, start: number, end: number, cursorRow: number) => {
+				if (!this.isVisual()) return base(layout, start, end, cursorRow);
+				// paintSelection walks rows from the first logical line, so paint them all, then slice.
+				const all = this.paintSelection(base(layout, 0, layout.rows.length, cursorRow), self.lastWidth ?? 0);
+				return all.slice(start, Math.min(end, layout.rows.length));
+			};
+		}
 	}
 
 	/** Colour the selected cells of each layout row. Rows come back in logical-line order. */
