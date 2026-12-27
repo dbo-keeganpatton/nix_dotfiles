@@ -1,30 +1,30 @@
 window {
-  background: rgba(30, 18, 69, 0.92);
-  border: 1px solid rgba(255, 175, 60, 0.55);
+  background: rgba(13, 31, 28, 0.92);
+  border: 1px solid rgba(63, 143, 106, 0.7);
   border-radius: 5px;
-  box-shadow: 0px 0px 8px 4px rgba(255, 175, 60, 0.25);
-  color: #EDE0FF;
+  box-shadow: 0px 0px 8px 4px rgba(63, 143, 106, 0.25);
+  color: #E4F3D4;
   font-family: "Ubuntu Nerd Font", "Roboto", sans-serif;
   font-size: 14px;
 }
 
 #input {
-  background-color: rgba(48, 32, 99, 0.85);
-  border: 1px solid rgba(150, 100, 220, 0.45);
+  background-color: rgba(19, 43, 38, 1);
+  border: 1px solid rgba(63, 143, 106, 1);
   border-radius: 4px;
-  color: #EDE0FF;
+  color: #E4F3D4;
   margin: 6px 6px 2px 6px;
   padding: 4px 8px;
 }
 
 #input:focus {
-  border: 1px solid rgba(255, 208, 96, 0.55);
+  border: 1px solid rgba(198, 232, 142, 1);
   outline: none;
   box-shadow: none;
 }
 
 #text:selected {
-  color: #FFD060;
+  color: #C6E88E;
 }
 
 #entry {
@@ -35,8 +35,8 @@ window {
 }
 
 #entry:selected {
-  background-color: rgba(150, 100, 220, 0.18);
-  border: 1px solid rgba(255, 208, 96, 0.55);
+  background-color: rgba(42, 106, 82, 1);
+  border: 1px solid rgba(198, 232, 142, 1);
   border-radius: 4px;
   outline: none;
   opacity: 1.0;

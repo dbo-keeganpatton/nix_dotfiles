@@ -24,10 +24,10 @@ import time
 import urllib.parse
 import urllib.request
 
-DIM = "#6FA39C"    # captions
-TEXT = "#D8F2EA"   # main digits
-AMBER = "#8CF5D0"  # accent
-ROSE = "#FF6B7A"   # stale / error
+DIM = "#84B596"    # captions
+TEXT = "#E4F3D4"   # main digits
+AMBER = "#C6E88E"  # accent
+ROSE = "#E8776F"   # stale / error
 
 CACHE_DIR = os.environ.get("XDG_CACHE_HOME", os.path.expanduser("~/.cache"))
 CACHE = os.path.join(CACHE_DIR, "eva-weather.json")

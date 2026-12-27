@@ -2,7 +2,7 @@
 
 # Waybar
 
-Evangelion-UI inspired bar in the christmas-wallpaper palette (teal plates, mint frames,
+Evangelion-UI inspired bar in the firewatch-wallpaper palette (forest-green plates, lime frames,
 mint accent, rose for critical).
 
 - **Clock**: millisecond clock from `scripts/eva-clock.py`, a long-running script that

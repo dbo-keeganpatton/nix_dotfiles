@@ -1,12 +1,12 @@
-/* Evangelion-UI inspired bar, in the wallpaper (christmas) palette.
- *   deep teal   #12292E  plate background
- *   teal        #2F7F78  borders / idle accent
- *   muted teal  #6FA39C  captions
- *   mint        #8CF5D0  active / accent
- *   gold        #F2D77A  warning
- *   rose        #FF6B7A  critical
- *   mint        #7FD99A  ok / charging
- *   frost       #D8F2EA  text
+/* Evangelion-UI inspired bar, in the wallpaper (firewatch) palette.
+ *   deep teal   #132B26  plate background
+ *   teal        #3F8F6A  borders / idle accent
+ *   muted teal  #84B596  captions
+ *   mint        #C6E88E  active / accent
+ *   gold        #F0D87A  warning
+ *   rose        #E8776F  critical
+ *   mint        #6FCF8A  ok / charging
+ *   frost       #E4F3D4  text
  * Pango markup in config.jsonc uses the same hex values.
  */
 
@@ -20,7 +20,7 @@
 
 window#waybar {
     background: rgba(0, 0, 0, 0);
-    color: #D8F2EA;
+    color: #E4F3D4;
 }
 
 /* Every module is a plate: indigo glass, violet frame, a thick accent bar on the left. */
@@ -33,10 +33,10 @@ window#waybar {
 #tray,
 #workspaces,
 #custom-power {
-    background: rgba(18, 41, 46, 0.82);
-    border: 1px solid rgba(47, 127, 120, 0.65);
-    border-left: 3px solid #2F7F78;
-    box-shadow: 0px 0px 5px 3px rgba(47, 127, 120, 0.25);
+    background: rgba(19, 43, 38, 0.82);
+    border: 1px solid rgba(63, 143, 106, 0.65);
+    border-left: 3px solid #3F8F6A;
+    box-shadow: 0px 0px 5px 3px rgba(63, 143, 106, 0.25);
     padding: 0 14px;
     margin-top: 4px;
     margin-left: 4px;
@@ -48,15 +48,15 @@ window#waybar {
 }
 
 #custom-power:hover {
-    color: #8CF5D0;
-    border-color: rgba(140, 245, 208, 0.7);
-    border-left-color: #8CF5D0;
-    box-shadow: 0px 0px 5px 3px rgba(140, 245, 208, 0.3);
+    color: #C6E88E;
+    border-color: rgba(198, 232, 142, 0.7);
+    border-left-color: #C6E88E;
+    box-shadow: 0px 0px 5px 3px rgba(198, 232, 142, 0.3);
 }
 
 /* Segment digits vary in width, so pin the plate size to stop it jittering. */
 #custom-clock {
-    border-left: 1px solid rgba(47, 127, 120, 0.65);
+    border-left: 1px solid rgba(63, 143, 106, 0.65);
     min-width: 140px;
 }
 
@@ -73,24 +73,24 @@ window#waybar {
 #workspaces button {
     padding: 0 9px;
     margin: 3px 1px;
-    color: #6FA39C;
+    color: #84B596;
     border: 1px solid transparent;
     border-radius: 3px;
 }
 
 #workspaces button.active {
-    color: #8CF5D0;
-    background: rgba(140, 245, 208, 0.18);
-    box-shadow: 0px 0px 6px 1px rgba(140, 245, 208, 0.18);
+    color: #C6E88E;
+    background: rgba(198, 232, 142, 0.18);
+    box-shadow: 0px 0px 6px 1px rgba(198, 232, 142, 0.18);
 }
 
 #workspaces button.urgent {
-    color: #FF6B7A;
-    border-color: #FF6B7A;
+    color: #E8776F;
+    border-color: #E8776F;
 }
 
 #workspaces button:hover {
-    background: rgba(140, 245, 208, 0.14);
+    background: rgba(198, 232, 142, 0.14);
     box-shadow: inherit;
     text-shadow: inherit;
 }
@@ -98,22 +98,22 @@ window#waybar {
 /* States. The left accent bar carries the colour. */
 #battery.charging,
 #battery.plugged {
-    border-left-color: #7FD99A;
-    color: #7FD99A;
+    border-left-color: #6FCF8A;
+    color: #6FCF8A;
 }
 
 #battery.warning:not(.charging),
 #memory.warning,
 #cpu.warning {
-    border-left-color: #F2D77A;
-    color: #F2D77A;
+    border-left-color: #F0D87A;
+    color: #F0D87A;
 }
 
 #battery.critical:not(.charging),
 #memory.critical,
 #cpu.critical {
-    border-left-color: #FF6B7A;
-    color: #FF6B7A;
+    border-left-color: #E8776F;
+    color: #E8776F;
 }
 
 #battery.critical:not(.charging) {
@@ -126,8 +126,8 @@ window#waybar {
 
 @keyframes eva-alarm {
     to {
-        background: rgba(255, 107, 122, 0.35);
-        box-shadow: 0px 0px 8px 3px rgba(255, 107, 122, 0.55);
+        background: rgba(232, 119, 111, 0.35);
+        box-shadow: 0px 0px 8px 3px rgba(232, 119, 111, 0.55);
     }
 }
 
@@ -135,35 +135,35 @@ window#waybar {
 #custom-weather.rain,
 #custom-weather.drizzle,
 #custom-weather.showers {
-    border-left-color: #5FA8D8;
+    border-left-color: #5FA8B8;
 }
 
 #custom-weather.snow,
 #custom-weather.grains,
 #custom-weather.fog {
-    border-left-color: #D8F2EA;
+    border-left-color: #E4F3D4;
 }
 
 #custom-weather.thunderstorm,
 #custom-weather.hail {
-    border-left-color: #F2D77A;
+    border-left-color: #F0D87A;
 }
 
 #custom-weather.clear {
-    border-left-color: #8CF5D0;
+    border-left-color: #C6E88E;
 }
 
 #custom-weather.stale {
-    border-left-color: #FF6B7A;
+    border-left-color: #E8776F;
 }
 
 #wireplumber.muted {
-    border-left-color: #3F8F86;
-    color: #3F8F86;
+    border-left-color: #4F9F7A;
+    color: #4F9F7A;
 }
 
 tooltip {
-    background: rgba(11, 26, 32, 0.96);
-    border: 1px solid rgba(47, 127, 120, 0.8);
-    color: #D8F2EA;
+    background: rgba(13, 31, 28, 0.96);
+    border: 1px solid rgba(63, 143, 106, 0.8);
+    color: #E4F3D4;
 }
