@@ -129,6 +129,7 @@ in
     bun                           # Javascript runtime
     fd                            # Alternative to Find Utility
     jq                            # CLI JSON Processor
+    gh                            # Github cli
   ];
 
 
