@@ -1,14 +1,12 @@
-/* Evangelion-UI inspired bar, in the wallpaper (firewatch) palette.
- *   deep teal   #132B26  plate background
- *   teal        #3F8F6A  borders / idle accent
- *   muted teal  #84B596  captions
- *   mint        #C6E88E  active / accent
- *   gold        #F0D87A  warning
- *   rose        #E8776F  critical
- *   mint        #6FCF8A  ok / charging
- *   frost       #E4F3D4  text
- * Pango markup in config.jsonc uses the same hex values.
+/* Evangelion-UI inspired bar. Colours come from the wallpaper via matugen
+ * (colors.generated.css, written by `palette-apply`):
+ *   @plate plate background   @idle borders / idle accent   @dim captions
+ *   @accent active / accent   @ok ok / charging             @text text
+ *   @rose critical (error)    gold #F0D87A warning stays fixed
+ * Pango markup in config.jsonc is rendered from the same palette.
  */
+
+@import "colors.generated.css";
 
 * {
     font-family: "JetBrainsMono Nerd Font Mono", monospace;
@@ -20,7 +18,7 @@
 
 window#waybar {
     background: rgba(0, 0, 0, 0);
-    color: #E4F3D4;
+    color: @text;
 }
 
 /* Every module is a plate: indigo glass, violet frame, a thick accent bar on the left. */
@@ -33,10 +31,10 @@ window#waybar {
 #tray,
 #workspaces,
 #custom-power {
-    background: rgba(19, 43, 38, 0.82);
-    border: 1px solid rgba(63, 143, 106, 0.65);
-    border-left: 3px solid #3F8F6A;
-    box-shadow: 0px 0px 5px 3px rgba(63, 143, 106, 0.25);
+    background: alpha(@plate, 0.82);
+    border: 1px solid alpha(@idle, 0.65);
+    border-left: 3px solid @idle;
+    box-shadow: 0px 0px 5px 3px alpha(@idle, 0.25);
     padding: 0 14px;
     margin-top: 4px;
     margin-left: 4px;
@@ -48,15 +46,15 @@ window#waybar {
 }
 
 #custom-power:hover {
-    color: #C6E88E;
-    border-color: rgba(198, 232, 142, 0.7);
-    border-left-color: #C6E88E;
-    box-shadow: 0px 0px 5px 3px rgba(198, 232, 142, 0.3);
+    color: @accent;
+    border-color: alpha(@accent, 0.7);
+    border-left-color: @accent;
+    box-shadow: 0px 0px 5px 3px alpha(@accent, 0.3);
 }
 
 /* Segment digits vary in width, so pin the plate size to stop it jittering. */
 #custom-clock {
-    border-left: 1px solid rgba(63, 143, 106, 0.65);
+    border-left: 1px solid alpha(@idle, 0.65);
     min-width: 140px;
 }
 
@@ -73,24 +71,24 @@ window#waybar {
 #workspaces button {
     padding: 0 9px;
     margin: 3px 1px;
-    color: #84B596;
+    color: @dim;
     border: 1px solid transparent;
     border-radius: 3px;
 }
 
 #workspaces button.active {
-    color: #C6E88E;
-    background: rgba(198, 232, 142, 0.18);
-    box-shadow: 0px 0px 6px 1px rgba(198, 232, 142, 0.18);
+    color: @accent;
+    background: alpha(@accent, 0.18);
+    box-shadow: 0px 0px 6px 1px alpha(@accent, 0.18);
 }
 
 #workspaces button.urgent {
-    color: #E8776F;
-    border-color: #E8776F;
+    color: @rose;
+    border-color: @rose;
 }
 
 #workspaces button:hover {
-    background: rgba(198, 232, 142, 0.14);
+    background: alpha(@accent, 0.14);
     box-shadow: inherit;
     text-shadow: inherit;
 }
@@ -98,8 +96,8 @@ window#waybar {
 /* States. The left accent bar carries the colour. */
 #battery.charging,
 #battery.plugged {
-    border-left-color: #6FCF8A;
-    color: #6FCF8A;
+    border-left-color: @ok;
+    color: @ok;
 }
 
 #battery.warning:not(.charging),
@@ -112,8 +110,8 @@ window#waybar {
 #battery.critical:not(.charging),
 #memory.critical,
 #cpu.critical {
-    border-left-color: #E8776F;
-    color: #E8776F;
+    border-left-color: @rose;
+    color: @rose;
 }
 
 #battery.critical:not(.charging) {
@@ -126,8 +124,8 @@ window#waybar {
 
 @keyframes eva-alarm {
     to {
-        background: rgba(232, 119, 111, 0.35);
-        box-shadow: 0px 0px 8px 3px rgba(232, 119, 111, 0.55);
+        background: alpha(@rose, 0.35);
+        box-shadow: 0px 0px 8px 3px alpha(@rose, 0.55);
     }
 }
 
@@ -141,7 +139,7 @@ window#waybar {
 #custom-weather.snow,
 #custom-weather.grains,
 #custom-weather.fog {
-    border-left-color: #E4F3D4;
+    border-left-color: @text;
 }
 
 #custom-weather.thunderstorm,
@@ -150,20 +148,20 @@ window#waybar {
 }
 
 #custom-weather.clear {
-    border-left-color: #C6E88E;
+    border-left-color: @accent;
 }
 
 #custom-weather.stale {
-    border-left-color: #E8776F;
+    border-left-color: @rose;
 }
 
 #wireplumber.muted {
-    border-left-color: #4F9F7A;
-    color: #4F9F7A;
+    border-left-color: @muted;
+    color: @muted;
 }
 
 tooltip {
-    background: rgba(13, 31, 28, 0.96);
-    border: 1px solid rgba(63, 143, 106, 0.8);
-    color: #E4F3D4;
+    background: alpha(@deep, 0.96);
+    border: 1px solid alpha(@idle, 0.8);
+    color: @text;
 }

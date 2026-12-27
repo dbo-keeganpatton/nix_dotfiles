@@ -5,13 +5,25 @@ Prints one JSON line every ~33 ms. Digits are monospace so the plate never
 changes width while the milliseconds roll.
 """
 import json
+import os
 import sys
 import time
 
 STEP = 0.033
-DIM = "#84B596"   # captions / separators
-TEXT = "#E4F3D4"  # main digits
-AMBER = "#C6E88E"  # milliseconds
+def _palette() -> dict:
+    """Wallpaper palette written by palette-apply; falls back to the defaults."""
+    try:
+        with open(os.path.expanduser("~/.cache/palette/palette.json")) as f:
+            return json.load(f)
+    except (OSError, ValueError):
+        return {}
+
+
+_P = _palette()
+
+DIM = _P.get("dim", "#84B596")      # captions / separators
+TEXT = _P.get("text", "#E4F3D4")    # main digits
+AMBER = _P.get("accent", "#C6E88E")  # milliseconds
 
 DAYS = ("MON", "TUE", "WED", "THU", "FRI", "SAT", "SUN")
 

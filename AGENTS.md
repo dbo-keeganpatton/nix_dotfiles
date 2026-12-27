@@ -54,12 +54,26 @@ dotfiles/
 │       ├── sound.nix         # PipeWire
 │       ├── networking.nix, bluetooth.nix, services.nix
 │       ├── environment_variables.nix  # Wayland session vars
+│       ├── power.nix         # TLP: throttles on battery only, AC stays full performance
 │       └── ai.nix            # ollama, intentionally NOT imported (disabled)
 ├── .config/                  # tracked: hypr, waybar, wofi, kitty, foot, alacritty,
 │                             #   nvim, yazi, btop, fastfetch, Thunar, waypaper, starship.toml
 ├── .pi/agent/                # config for the pi coding agent (auth.json & sessions are gitignored)
 └── public/                   # README images, wofi icons
 ```
+
+## Wallpaper palette (matugen)
+
+Colours follow the wallpaper. waypaper's `post_command` runs `palette-apply
+$wallpaper` (`nixos/packages/default.nix`), which samples the image (a frame, for
+videos), runs matugen, and reloads waybar / kitty / hyprland.
+- **Edit the templates** in `.config/matugen/templates/` and `config.toml`, never
+  the outputs. Outputs are gitignored: `*.generated.*`, `waybar/config.jsonc`,
+  `fastfetch/config.jsonc`. On a fresh clone run `palette-apply` once.
+- `style.css` (waybar, wofi) uses `@accent`, `@idle`, `@plate`... from
+  `colors.generated.css`; hyprland uses `$accent_active/$accent_inactive`
+  (defaults in `hyprland.conf`); kitty overrides the base colours only.
+- Warning gold and the weather colours are deliberately fixed.
 
 ## Flake & package conventions
 
@@ -109,6 +123,8 @@ An agent should run the `nix build` check after every Nix change. Leave
   `keybind-helper`, which greps lines starting with `bind =`, so keep that format.
 - Don't commit secrets: `.config/gh/hosts.yml`, `.pi/agent/auth.json`,
   browser/Discord profiles, `.claude/settings.local.json`.
+
+Nix GCs weekly (14 days) and `/boot` keeps 10 entries, so rollbacks reach ~2 weeks.
 
 ## Git
 

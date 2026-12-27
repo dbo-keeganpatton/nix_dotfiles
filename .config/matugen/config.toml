@@ -1,0 +1,36 @@
+# matugen: wallpaper -> palette. Run through `palette-apply` (see nixos/packages).
+# Templates live in ./templates; outputs are generated and gitignored
+# (*.generated.*), so `git status` stays quiet when the wallpaper changes.
+
+[config]
+
+# GTK css colours (waybar + wofi)
+[templates.waybar-css]
+input_path  = '~/.config/matugen/templates/gtk-colors.css'
+output_path = '~/.config/waybar/colors.generated.css'
+
+[templates.wofi-css]
+input_path  = '~/.config/matugen/templates/gtk-colors.css'
+output_path = '~/.config/wofi/colors.generated.css'
+
+# Waybar pango markup can't use css variables, so the config is rendered.
+[templates.waybar-config]
+input_path  = '~/.config/matugen/templates/waybar-config.jsonc'
+output_path = '~/.config/waybar/config.jsonc'
+
+# Palette for scripts (eva-clock.py, eva-weather.py)
+[templates.palette-json]
+input_path  = '~/.config/matugen/templates/palette.json'
+output_path = '~/.cache/palette/palette.json'
+
+[templates.hypr]
+input_path  = '~/.config/matugen/templates/hypr-colors.conf'
+output_path = '~/.config/hypr/colors.generated.conf'
+
+[templates.kitty]
+input_path  = '~/.config/matugen/templates/kitty-colors.conf'
+output_path = '~/.config/kitty/colors.generated.conf'
+
+[templates.fastfetch]
+input_path  = '~/.config/matugen/templates/fastfetch.jsonc'
+output_path = '~/.config/fastfetch/config.jsonc'

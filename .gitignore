@@ -15,6 +15,7 @@
 !.config/fastfetch/
 !.config/btop/
 !.config/wofi/
+!.config/matugen/
 !.config/pcmanfm/
 .config/pcmanfm/default/
 
@@ -26,3 +27,8 @@
 .pi/agent/models-store.json
 .pi/agent/npm/node_modules/
 *.log
+
+# matugen outputs (regenerated from the wallpaper by palette-apply)
+*.generated.*
+.config/waybar/config.jsonc
+.config/fastfetch/config.jsonc

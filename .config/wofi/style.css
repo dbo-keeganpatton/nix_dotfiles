@@ -1,29 +1,30 @@
+@import "colors.generated.css";
 window {
   background: transparent;
   border: none;
   box-shadow: none;
-  color: #E4F3D4;
+  color: @text;
   font-family: "Ubuntu Nerd Font", "Roboto", sans-serif;
   font-size: 14px;
 }
 
 #input {
-  background-color: rgba(19, 43, 38, 1);
-  border: 1px solid rgba(63, 143, 106, 1);
+  background-color: @plate;
+  border: 1px solid @idle;
   border-radius: 4px;
-  color: #E4F3D4;
+  color: @text;
   margin: 6px 6px 2px 6px;
   padding: 4px 8px;
 }
 
 #input:focus {
-  border: 1px solid rgba(198, 232, 142, 1);
+  border: 1px solid @accent;
   outline: none;
   box-shadow: none;
 }
 
 #text:selected {
-  color: #C6E88E;
+  color: @accent;
 }
 
 #entry {
@@ -34,8 +35,8 @@ window {
 }
 
 #entry:selected {
-  background-color: rgba(42, 106, 82, 1);
-  border: 1px solid rgba(198, 232, 142, 1);
+  background-color: @sel;
+  border: 1px solid @accent;
   border-radius: 4px;
   outline: none;
   opacity: 1.0;

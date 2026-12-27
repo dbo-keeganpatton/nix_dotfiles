@@ -42,10 +42,10 @@
         "states": { "warning": 30, "critical": 15 },
         "interval": 5,
         "format-time": "{H}:{m}",
-        "format": "<span size='x-large' foreground='#84B596'>󰁹</span> {icon} <span font_family='7-Segment' size='x-large'>{capacity:>3}</span>% <span size='x-large' foreground='#84B596'>󰥔</span> <span font_family='7-Segment' size='x-large'>{time}</span>",
-        "format-charging": "<span size='x-large' foreground='#84B596'>󰂄</span> {icon} <span font_family='7-Segment' size='x-large'>{capacity:>3}</span>% <span size='x-large' foreground='#84B596'>󰥔</span> <span font_family='7-Segment' size='x-large'>{time}</span>",
-        "format-plugged": "<span size='x-large' foreground='#84B596'>󰂄</span> {icon} <span font_family='7-Segment' size='x-large'>{capacity:>3}</span>%",
-        "format-full": "<span size='x-large' foreground='#84B596'>󰁹</span> {icon} <span font_family='7-Segment' size='x-large'>{capacity:>3}</span>%",
+        "format": "<span size='x-large' foreground='{{colors.on_surface_variant.default.hex}}'>󰁹</span> {icon} <span font_family='7-Segment' size='x-large'>{capacity:>3}</span>% <span size='x-large' foreground='{{colors.on_surface_variant.default.hex}}'>󰥔</span> <span font_family='7-Segment' size='x-large'>{time}</span>",
+        "format-charging": "<span size='x-large' foreground='{{colors.on_surface_variant.default.hex}}'>󰂄</span> {icon} <span font_family='7-Segment' size='x-large'>{capacity:>3}</span>% <span size='x-large' foreground='{{colors.on_surface_variant.default.hex}}'>󰥔</span> <span font_family='7-Segment' size='x-large'>{time}</span>",
+        "format-plugged": "<span size='x-large' foreground='{{colors.on_surface_variant.default.hex}}'>󰂄</span> {icon} <span font_family='7-Segment' size='x-large'>{capacity:>3}</span>%",
+        "format-full": "<span size='x-large' foreground='{{colors.on_surface_variant.default.hex}}'>󰁹</span> {icon} <span font_family='7-Segment' size='x-large'>{capacity:>3}</span>%",
         "format-icons": ["<span size='large' rise='2700'>▯▯▯▯▯</span>", "<span size='large' rise='2700'>▮▯▯▯▯</span>", "<span size='large' rise='2700'>▮▮▯▯▯</span>", "<span size='large' rise='2700'>▮▮▮▯▯</span>", "<span size='large' rise='2700'>▮▮▮▮▯</span>", "<span size='large' rise='2700'>▮▮▮▮▮</span>"],
         "tooltip-format": "{timeTo}\n{power} W"
     },
@@ -60,8 +60,8 @@
     },
 
     "wireplumber": {
-        "format": "<span size='x-large' foreground='#84B596'>󰕾</span> {icon} <span font_family='7-Segment' size='x-large'>{volume:>3}</span>%",
-        "format-muted": "<span size='x-large' foreground='#84B596'>󰕾</span> <span foreground='#4F9F7A'>MUTE</span>",
+        "format": "<span size='x-large' foreground='{{colors.on_surface_variant.default.hex}}'>󰕾</span> {icon} <span font_family='7-Segment' size='x-large'>{volume:>3}</span>%",
+        "format-muted": "<span size='x-large' foreground='{{colors.on_surface_variant.default.hex}}'>󰕾</span> <span foreground='{{colors.primary.default.hex | set_lightness: 45.0}}'>MUTE</span>",
         "format-icons": ["<span size='large' rise='2700'>▯▯▯▯▯</span>", "<span size='large' rise='2700'>▮▯▯▯▯</span>", "<span size='large' rise='2700'>▮▮▯▯▯</span>", "<span size='large' rise='2700'>▮▮▮▯▯</span>", "<span size='large' rise='2700'>▮▮▮▮▯</span>", "<span size='large' rise='2700'>▮▮▮▮▮</span>"],
         "on-click": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle",
         "scroll-step": 5
@@ -69,14 +69,14 @@
 
     "memory": {
         "interval": 1,
-        "format": "<span size='x-large' foreground='#84B596'>󰍛</span> {icon} <span font_family='7-Segment' size='x-large'>{percentage:>3}</span>%",
+        "format": "<span size='x-large' foreground='{{colors.on_surface_variant.default.hex}}'>󰍛</span> {icon} <span font_family='7-Segment' size='x-large'>{percentage:>3}</span>%",
         "format-icons": ["<span size='large' rise='2700'>▯▯▯▯▯</span>", "<span size='large' rise='2700'>▮▯▯▯▯</span>", "<span size='large' rise='2700'>▮▮▯▯▯</span>", "<span size='large' rise='2700'>▮▮▮▯▯</span>", "<span size='large' rise='2700'>▮▮▮▮▯</span>", "<span size='large' rise='2700'>▮▮▮▮▮</span>"],
         "states": { "warning": 75, "critical": 90 }
     },
 
     "cpu": {
         "interval": 1,
-        "format": "<span size='x-large' foreground='#84B596'>󰓅</span> {icon} <span font_family='7-Segment' size='x-large'>{usage:>3}</span>%",
+        "format": "<span size='x-large' foreground='{{colors.on_surface_variant.default.hex}}'>󰓅</span> {icon} <span font_family='7-Segment' size='x-large'>{usage:>3}</span>%",
         "format-icons": ["<span size='large' rise='2700'>▯▯▯▯▯</span>", "<span size='large' rise='2700'>▮▯▯▯▯</span>", "<span size='large' rise='2700'>▮▮▯▯▯</span>", "<span size='large' rise='2700'>▮▮▮▯▯</span>", "<span size='large' rise='2700'>▮▮▮▮▯</span>", "<span size='large' rise='2700'>▮▮▮▮▮</span>"],
         "states": { "warning": 75, "critical": 90 }
     },

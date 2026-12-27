@@ -24,10 +24,21 @@ import time
 import urllib.parse
 import urllib.request
 
-DIM = "#84B596"    # captions
-TEXT = "#E4F3D4"   # main digits
-AMBER = "#C6E88E"  # accent
-ROSE = "#E8776F"   # stale / error
+def _palette() -> dict:
+    """Wallpaper palette written by palette-apply; falls back to the defaults."""
+    try:
+        with open(os.path.expanduser("~/.cache/palette/palette.json")) as f:
+            return json.load(f)
+    except (OSError, ValueError):
+        return {}
+
+
+_P = _palette()
+
+DIM = _P.get("dim", "#84B596")      # captions
+TEXT = _P.get("text", "#E4F3D4")    # main digits
+AMBER = _P.get("accent", "#C6E88E")  # accent
+ROSE = _P.get("rose", "#E8776F")    # stale / error
 
 CACHE_DIR = os.environ.get("XDG_CACHE_HOME", os.path.expanduser("~/.cache"))
 CACHE = os.path.join(CACHE_DIR, "eva-weather.json")

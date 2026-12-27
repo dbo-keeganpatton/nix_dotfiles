@@ -36,6 +36,49 @@ let
     ${pkgs.waypaper}/bin/waypaper --backend mpvpaper --wallpaper "$CURRENT_WALLPAPER"
   '';
 
+  # Wallpaper -> palette. Called by waypaper's post_command (so it follows
+  # any wallpaper change, manual or dynamic-wallpaper) with the wallpaper path.
+  # Videos are sampled by grabbing a frame. matugen renders the templates in
+  # ~/.config/matugen and then the apps are told to reload.
+  paletteApply = pkgs.writeShellScriptBin "palette-apply" ''
+    set -u
+    export PATH=${pkgs.lib.makeBinPath [ pkgs.matugen pkgs.ffmpeg pkgs.coreutils pkgs.gnugrep pkgs.gnused pkgs.procps pkgs.util-linux ]}:$PATH
+
+    # one run at a time (waypaper can fire repeatedly)
+    exec 9>"''${XDG_RUNTIME_DIR:-/tmp}/palette-apply.lock"
+    flock 9
+
+    wall="''${1:-}"
+    if [ -z "$wall" ]; then
+      wall=$(sed -n 's/^wallpaper *= *//p' "$HOME/.config/waypaper/config.ini" | head -n1)
+    fi
+    wall="''${wall/#\~/$HOME}"
+
+    scheme="''${PALETTE_SCHEME:-scheme-tonal-spot}"
+    mkdir -p "$HOME/.cache/palette"
+
+    img="$wall"
+    case "''${wall,,}" in
+      *.mp4|*.mkv|*.webm|*.mov|*.gif)
+        img="$HOME/.cache/palette/frame.png"
+        rm -f "$img"
+        ffmpeg -v error -y -ss 1 -i "$wall" -frames:v 1 "$img" 2>/dev/null || true
+        [ -s "$img" ] || ffmpeg -v error -y -i "$wall" -frames:v 1 "$img" 2>/dev/null || true
+        ;;
+    esac
+
+    if [ -s "$img" ]; then
+      matugen --quiet --mode dark --type "$scheme" image "$img"
+    else
+      # no usable wallpaper: fall back to the default mint
+      matugen --quiet --mode dark --type "$scheme" color hex "#6FCF8A"
+    fi
+
+    pkill -SIGUSR2 waybar || true
+    pkill -SIGUSR1 kitty  || true
+    hyprctl reload >/dev/null 2>&1 || true
+  '';
+
   # Audio-only player with a sky-blue bar equalizer drawn inline in
   # Kitty (or any terminal with the Kitty graphics protocol). The stream is
   # fetched once by ffmpeg; mpv plays it and reports its position so the bars
@@ -102,6 +145,8 @@ in
   environment.systemPackages = [
     keybind-helper
     dynamicWallpaperScript
+    paletteApply
+    pkgs.matugen                  # wallpaper -> colour palette
     mpv-play
     kittybrowser
     pi-safe                       # pi in a bubblewrap sandbox

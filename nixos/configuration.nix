@@ -30,13 +30,24 @@ in
     ./nix_modules/gaming.nix
     ./nix_modules/sound.nix
     ./nix_modules/fan_control.nix
+    ./nix_modules/power.nix
   ];
 
   nix.settings.experimental-features = ["nix-command" "flakes"];
+
+  # Store hygiene: weekly GC keeps 14 days of rollbacks, store gets deduped,
+  # and the boot menu is capped so /boot doesn't fill up.
+  nix.gc = {
+    automatic = true;
+    dates     = "weekly";
+    options   = "--delete-older-than 14d";
+  };
+  nix.optimise.automatic = true;
   fonts.packages = [ pkgs.nerd-fonts.jetbrains-mono pkgs.noto-fonts-cjk-sans pkgs._7-segment-font ];
 
 
   boot.loader.systemd-boot.enable                 = true;
+  boot.loader.systemd-boot.configurationLimit     = 10;
   boot.loader.efi.canTouchEfiVariables            = true;
   boot.kernelParams                               = ["snd_intel_dspcfg.dsp_driver=3"];
   time.timeZone                                   = "America/Chicago";
