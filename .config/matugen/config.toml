@@ -34,3 +34,13 @@ output_path = '~/.config/kitty/colors.generated.conf'
 [templates.fastfetch]
 input_path  = '~/.config/matugen/templates/fastfetch.jsonc'
 output_path = '~/.config/fastfetch/config.jsonc'
+
+# pi coding agent theme (settings.json: "theme": "system"); pi hot-reloads it
+[templates.pi]
+input_path  = '~/.config/matugen/templates/pi-theme.json'
+output_path = '~/.pi/agent/themes/system.json'
+
+# herdr: whole config.toml is rendered (edit the template, not the output)
+[templates.herdr]
+input_path  = '~/.config/matugen/templates/herdr-config.toml'
+output_path = '~/.config/herdr/config.toml'

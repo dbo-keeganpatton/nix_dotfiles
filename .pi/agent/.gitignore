@@ -2,3 +2,4 @@ auth.json
 sessions/
 npm/node_modules/
 claude-bridge-diag.log
+themes/system.json

@@ -77,6 +77,7 @@ let
     pkill -SIGUSR2 waybar || true
     pkill -SIGUSR1 kitty  || true
     hyprctl reload >/dev/null 2>&1 || true
+    herdr server reload-config >/dev/null 2>&1 || true
   '';
 
   # Audio-only player with a sky-blue bar equalizer drawn inline in

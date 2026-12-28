@@ -3,7 +3,7 @@
   "defaultProvider": "claude-bridge",
   "defaultModel": "claude-sonnet-5-5",
   "hideThinkingBlock": true,
-  "theme": "firewatch",
+  "theme": "system",
   "packages": [
     "npm:pi-claude-bridge",
     "npm:@gotgenes/pi-subagents",
