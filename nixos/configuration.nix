@@ -107,6 +107,7 @@ in
     gnome-calendar                # Calendar App
     starship                      # Command Line Prompt Customizer
     claude-code                   # CLI AI Coding agent
+    speedtest-go                  # Internet Speed Test Utility
     unstable.pi-coding-agent      # Coding agent CLI
     herdr                         # Terminal multiplexer for coding agents
     python3                       # Python Runtime
